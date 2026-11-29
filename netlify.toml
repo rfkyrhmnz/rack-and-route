@@ -1,0 +1,15 @@
+# Netlify: impor repo ini (atau drag-drop folder build/). Tanpa build command: yang diterbitkan adalah build/ hasil ekspor GDevelop.
+[build]
+  publish = "build"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

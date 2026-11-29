@@ -52,7 +52,15 @@ Pintasan developer: `http://localhost:8080/?chapter=3` langsung membuka bab 3 (m
 - **Perangkat:** paling nyaman di laptop/PC (mouse + keyboard) atau tablet lanskap. Di **HP** game bisa dimainkan lewat sentuhan (ketuk = klik; kamera lewat tombol di layar) tetapi teks kecil; posisi potret otomatis meminta layar diputar ke lanskap.
 - **Persyaratan:** browser dengan **WebGL** dan JavaScript. Bila WebGL tidak tersedia, halaman menampilkan pesan penjelas (bukan layar hitam).
 - **Instal seperti aplikasi:** manifest + ikon tersedia, jadi menu browser *Tambahkan ke layar utama / Install* berfungsi. Belum ada mode offline (service worker).
-- **Hosting sendiri:** unggah isi folder `build/` ke server statis mana pun (sekolah, Netlify, itch.io sebagai HTML5). Bila URL-nya berbeda, bangun ulang dengan `RR_SITE_URL=https://alamat-anda/ node tools/build.mjs` agar gambar pratinjau (`og:image`) menunjuk ke alamat yang benar.
+- **Hosting di tempat lain (nama proyek: `rack-and-route`):** game ini murni statis; yang diterbitkan adalah folder `build/` (tanpa build command). Konfigurasi sudah ada di repo:
+  | Platform | Cara | Alamat yang diharapkan |
+  |---|---|---|
+  | Netlify | *Add new site → Import from Git* → pilih repo ini (`netlify.toml` sudah mengatur `publish = build`); atau drag-drop folder `build/` | `rack-and-route.netlify.app` |
+  | Vercel | *Add New → Project → Import* repo ini (`vercel.json` sudah mengatur `outputDirectory = build`) | `rack-and-route.vercel.app` |
+  | Cloudflare Pages | *Workers & Pages → Create → Pages → Connect to Git*; build command kosong, output directory `build` | `rack-and-route.pages.dev` |
+  | itch.io | zip isi `build/` (mis. `cd build && zip -r ../rack-and-route.zip .`), unggah sebagai *HTML*, centang *This file will be played in the browser* | `<akun>.itch.io/rack-and-route` |
+
+  Subdomain bisa saja sudah dipakai orang lain; platform akan menawarkan nama terdekat. Hasil impor langsung dari Git memakai `build/` apa adanya, sehingga `og:image`/canonical di dalamnya masih menunjuk ke alamat GitHub Pages (game tetap jalan normal). Untuk pratinjau share yang menunjuk ke alamat sendiri, buat salinan dengan `node tools/mkdist.mjs https://rack-and-route.netlify.app dist/netlify` lalu unggah folder `dist/netlify`, atau bangun ulang dengan `RR_SITE_URL=https://alamat-anda/ node tools/build.mjs`.
 
 ## Membuka di editor GDevelop
 
