@@ -228,7 +228,8 @@
     _kd: {}, _kprev: {}, _prev: false, _rprev: false, _inited: false,
     update(scene) {
       const im = scene.getGame().getInputManager();
-      let x = im.getMouseX() / RR.S, y = im.getMouseY() / RR.S; // physical -> logical
+      // getCursorX/Y follow both mouse AND touch (touch only updates the cursor, not getMouseX/Y)
+      let x = im.getCursorX() / RR.S, y = im.getCursorY() / RR.S; // physical -> logical
       if (typeof x !== 'number' || isNaN(x)) x = this.x;
       if (typeof y !== 'number' || isNaN(y)) y = this.y;
       this.dx = x - this.x; this.dy = y - this.y; this.x = x; this.y = y;
