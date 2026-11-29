@@ -1,0 +1,12 @@
+{
+  "name": "Rack & Route",
+  "short_name": "Rack & Route",
+  "id": "com.rackroute.game",
+  "description": "Rack & Route — game simulasi 3D untuk belajar jaringan komputer: topologi, VLSM, VLAN/ACL, dan troubleshooting.",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}

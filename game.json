@@ -1,0 +1,4364 @@
+{
+  "firstLayout": "Menu",
+  "gdVersion": {
+    "build": 269,
+    "major": 5,
+    "minor": 6,
+    "revision": 0
+  },
+  "properties": {
+    "adaptGameResolutionAtRuntime": false,
+    "antialiasingMode": "MSAA",
+    "antialisingEnabledOnMobile": false,
+    "folderProject": false,
+    "orientation": "landscape",
+    "packageName": "com.rackroute.game",
+    "pixelsRounding": false,
+    "projectUuid": "",
+    "scaleMode": "linear",
+    "sizeOnStartupMode": "",
+    "templateSlug": "",
+    "version": "1.0.0",
+    "name": "Rack & Route",
+    "description": "Rack & Route — game simulasi 3D untuk belajar jaringan komputer: topologi, VLSM, VLAN/ACL, dan troubleshooting.",
+    "author": "",
+    "windowWidth": 1280,
+    "windowHeight": 720,
+    "latestCompilationDirectory": "",
+    "maxFPS": 60,
+    "minFPS": 20,
+    "verticalSync": false,
+    "platformSpecificAssets": {},
+    "loadingScreen": {
+      "backgroundColor": 461588,
+      "backgroundFadeInDuration": 0.2,
+      "backgroundImageResourceName": "",
+      "gdevelopLogoStyle": "light",
+      "logoAndProgressFadeInDuration": 0.2,
+      "logoAndProgressLogoFadeInDelay": 0,
+      "minDuration": 1.2,
+      "progressBarColor": 3718648,
+      "progressBarHeight": 20,
+      "progressBarMaxWidth": 200,
+      "progressBarMinWidth": 40,
+      "progressBarWidthPercent": 30,
+      "showGDevelopSplash": true,
+      "showProgressBar": true
+    },
+    "watermark": {
+      "placement": "bottom-right",
+      "showWatermark": true
+    },
+    "authorIds": [],
+    "authorUsernames": [],
+    "categories": [],
+    "playableDevices": [],
+    "extensionProperties": [],
+    "platforms": [
+      {
+        "name": "GDevelop JS platform"
+      }
+    ],
+    "currentPlatform": "GDevelop JS platform"
+  },
+  "resources": {
+    "resources": [
+      {
+        "file": "assets/ui/ui_btn.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_btn",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_btn_ghost.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_btn_ghost",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_chip.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_chip",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_dot.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_dot",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_glow.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_glow",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_gradh.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_gradh",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_gradv.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_gradv",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_logo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_logo",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_panel.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_panel",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_panel_flat.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_panel_flat",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_ring.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_ring",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_shadow.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_shadow",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_solid.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_solid",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_vignette.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_vignette",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_bolt.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_bolt",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_book.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_book",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_cable.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_cable",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_check.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_check",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_clock.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_clock",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_coin.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_coin",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_cross.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_cross",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_cursor.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_cursor",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_down.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_down",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_download.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_download",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_eye.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_eye",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_flag.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_flag",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_gear.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_gear",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_help.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_help",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_home.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_home",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_hub.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_hub",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_info.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_info",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_isp.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_isp",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_left.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_left",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_lock.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_lock",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_mail.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_mail",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_menu.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_menu",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_minus.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_minus",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_pause.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_pause",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_pc.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_pc",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_play.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_play",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_plug.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_plug",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_plus.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_plus",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_pulse.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_pulse",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_right.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_right",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_rotate.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_rotate",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_router.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_router",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_search.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_search",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_server.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_server",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_shield.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_shield",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_star.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_star",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_subnet.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_subnet",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_switch.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_switch",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_terminal.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_terminal",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_topo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_topo",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_trash.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_trash",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_trophy.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_trophy",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_up.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_up",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_vlan.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_vlan",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_warn.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_warn",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/icons/icon_wrench.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "icon_wrench",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_cell.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_cell",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_floor_grid.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_floor_grid",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_hub_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_hub_front",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_hub_top.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_hub_top",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_isp_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_isp_front",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_isp_top.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_isp_top",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_metal.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_metal",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pad.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pad",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_base.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_base",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_body.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_body",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_screen.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_screen",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_screen_admin.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_screen_admin",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_screen_guru.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_screen_guru",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_screen_lab.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_screen_lab",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_pc_screen_tamu.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_pc_screen_tamu",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_rack_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_rack_front",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_rack_front2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_rack_front2",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_rack_side.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_rack_side",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_rack_top.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_rack_top",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_router_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_router_front",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_router_top.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_router_top",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_server_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_server_front",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_server_top.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_server_top",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_switch_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_switch_front",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_switch_top.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_switch_top",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_wall.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_wall",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/tex/tex_zone.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_zone",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/Inter-400Regular.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "Inter-400Regular",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/Inter-600SemiBold.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "Inter-600SemiBold",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-400Regular.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "JetBrainsMono-400Regular",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/JetBrainsMono-700Bold.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "JetBrainsMono-700Bold",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/Orbitron-700Bold.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "Orbitron-700Bold",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/Orbitron-900Black.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "Orbitron-900Black",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/Rajdhani-600SemiBold.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "Rajdhani-600SemiBold",
+        "userAdded": true
+      },
+      {
+        "file": "assets/fonts/Rajdhani-700Bold.ttf",
+        "kind": "font",
+        "metadata": "",
+        "name": "Rajdhani-700Bold",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_core.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_core.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_ui.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_ui.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_data.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_data.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_sim.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_sim.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_world.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_world.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_menu.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_menu.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_game.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_game.js",
+        "userAdded": true
+      },
+      {
+        "file": "lib/rr_modes.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "rr_modes.js",
+        "userAdded": true
+      }
+    ]
+  },
+  "objects": [
+    {
+      "assetStoreId": "",
+      "name": "FloorSlab",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 960,
+        "height": 720,
+        "depth": 16,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_floor_grid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_metal",
+        "bottomFaceResourceName": "tex_metal",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": true,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "WallLong",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 960,
+        "height": 20,
+        "depth": 250,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_metal",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_metal",
+        "bottomFaceResourceName": "tex_wall",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": true,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "WallLongW",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 20,
+        "height": 720,
+        "depth": 250,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Z",
+        "frontFaceResourceName": "tex_metal",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_wall",
+        "topFaceResourceName": "tex_metal",
+        "bottomFaceResourceName": "tex_metal",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": true,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "RackBody",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 84,
+        "height": 72,
+        "depth": 200,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_rack_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_rack_side",
+        "rightFaceResourceName": "tex_rack_side",
+        "topFaceResourceName": "tex_rack_side",
+        "bottomFaceResourceName": "tex_rack_front",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "RackBody2",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 84,
+        "height": 72,
+        "depth": 200,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_rack_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_rack_side",
+        "rightFaceResourceName": "tex_rack_side",
+        "topFaceResourceName": "tex_rack_side",
+        "bottomFaceResourceName": "tex_rack_front2",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "DevRouter",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 92,
+        "height": 92,
+        "depth": 26,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_router_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_router_front",
+        "bottomFaceResourceName": "tex_router_front",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "DevSwitch",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 104,
+        "height": 84,
+        "depth": 22,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_switch_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_switch_front",
+        "bottomFaceResourceName": "tex_switch_front",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "DevHub",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 84,
+        "height": 84,
+        "depth": 22,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_hub_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_hub_front",
+        "bottomFaceResourceName": "tex_hub_front",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "DevIsp",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 100,
+        "height": 100,
+        "depth": 52,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_isp_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_isp_front",
+        "bottomFaceResourceName": "tex_isp_front",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "DevServer",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 80,
+        "height": 90,
+        "depth": 44,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_server_top",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_server_front",
+        "bottomFaceResourceName": "tex_server_front",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "PcShell",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 64,
+        "height": 10,
+        "depth": 46,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_pc_body",
+        "backFaceResourceName": "tex_pc_body",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_pc_body",
+        "rightFaceResourceName": "tex_pc_body",
+        "topFaceResourceName": "tex_pc_body",
+        "bottomFaceResourceName": "tex_pc_body",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "PcScreen",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 58,
+        "height": 1,
+        "depth": 38,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "tex_pc_screen",
+        "frontFaceVisible": false,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "PcScreenAdmin",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 58,
+        "height": 1,
+        "depth": 38,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "tex_pc_screen_admin",
+        "frontFaceVisible": false,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "PcScreenLab",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 58,
+        "height": 1,
+        "depth": 38,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "tex_pc_screen_lab",
+        "frontFaceVisible": false,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "PcScreenTamu",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 58,
+        "height": 1,
+        "depth": 38,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "tex_pc_screen_tamu",
+        "frontFaceVisible": false,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "PcBase",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 72,
+        "height": 44,
+        "depth": 5,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_pc_base",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "tex_metal",
+        "rightFaceResourceName": "tex_metal",
+        "topFaceResourceName": "tex_metal",
+        "bottomFaceResourceName": "tex_metal",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "StandardWithoutMetalness",
+        "tint": "255;255;255",
+        "isCastingShadow": true,
+        "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "Pad",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 106,
+        "height": 106,
+        "depth": 1.5,
+        "enableTextureTransparency": true,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_pad",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": false,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "Cell",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 112,
+        "height": 112,
+        "depth": 1.2,
+        "enableTextureTransparency": true,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_cell",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": false,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "Zone",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 120,
+        "height": 120,
+        "depth": 1,
+        "enableTextureTransparency": true,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_zone",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": false,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "Cable",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 10,
+        "height": 7,
+        "depth": 6,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": true,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "Packet",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 15,
+        "height": 15,
+        "depth": 15,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": true,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "LedBit",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 7,
+        "height": 3,
+        "depth": 7,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": true,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "Beam",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 240,
+        "height": 7,
+        "depth": 4,
+        "enableTextureTransparency": false,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "ui_solid",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": true,
+        "leftFaceVisible": true,
+        "rightFaceVisible": true,
+        "topFaceVisible": true,
+        "bottomFaceVisible": true,
+        "frontFaceResourceRepeat": false,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 28,
+      "height": 60,
+      "leftMargin": 28,
+      "name": "UiPanel",
+      "rightMargin": 28,
+      "texture": "ui_panel",
+      "tiled": false,
+      "topMargin": 28,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 14,
+      "height": 60,
+      "leftMargin": 14,
+      "name": "UiPanelFlat",
+      "rightMargin": 14,
+      "texture": "ui_panel_flat",
+      "tiled": false,
+      "topMargin": 14,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 16,
+      "height": 60,
+      "leftMargin": 16,
+      "name": "UiBtn",
+      "rightMargin": 16,
+      "texture": "ui_btn",
+      "tiled": false,
+      "topMargin": 16,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 16,
+      "height": 60,
+      "leftMargin": 16,
+      "name": "UiBtnGhost",
+      "rightMargin": 16,
+      "texture": "ui_btn_ghost",
+      "tiled": false,
+      "topMargin": 16,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 15,
+      "height": 60,
+      "leftMargin": 15,
+      "name": "UiChip",
+      "rightMargin": 15,
+      "texture": "ui_chip",
+      "tiled": false,
+      "topMargin": 15,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 60,
+      "height": 120,
+      "leftMargin": 60,
+      "name": "UiShadow",
+      "rightMargin": 60,
+      "texture": "ui_shadow",
+      "tiled": false,
+      "topMargin": 60,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 120,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiGlow",
+      "rightMargin": 0,
+      "texture": "ui_glow",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiDot",
+      "rightMargin": 0,
+      "texture": "ui_dot",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiRing",
+      "rightMargin": 0,
+      "texture": "ui_ring",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiSolid",
+      "rightMargin": 0,
+      "texture": "ui_solid",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiVignette",
+      "rightMargin": 0,
+      "texture": "ui_vignette",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiGradV",
+      "rightMargin": 0,
+      "texture": "ui_gradv",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiGradH",
+      "rightMargin": 0,
+      "texture": "ui_gradh",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 60,
+      "leftMargin": 0,
+      "name": "UiLogo",
+      "rightMargin": 0,
+      "texture": "ui_logo",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 100,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtHead",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Rajdhani-700Bold",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Rajdhani-700Bold",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtHeadS",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Rajdhani-600SemiBold",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Rajdhani-600SemiBold",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtBody",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Inter-400Regular",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Inter-400Regular",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtBodyB",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Inter-600SemiBold",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Inter-600SemiBold",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtMono",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "JetBrainsMono-400Regular",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "JetBrainsMono-400Regular",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtMonoB",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "JetBrainsMono-700Bold",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "JetBrainsMono-700Bold",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtDisp",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Orbitron-900Black",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Orbitron-900Black",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtDispM",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Orbitron-700Bold",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Orbitron-700Bold",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "adaptCollisionMaskAutomatically": true,
+      "assetStoreId": "",
+      "name": "UiIcon",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "bolt",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_bolt",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "book",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_book",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cable",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_cable",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "check",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_check",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "clock",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_clock",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "coin",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_coin",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cross",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_cross",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cursor",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_cursor",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "down",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_down",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "download",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_download",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "eye",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_eye",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "flag",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_flag",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gear",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_gear",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_help",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "home",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_home",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hub",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_hub",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_info",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "isp",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_isp",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_left",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lock",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_lock",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "mail",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_mail",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "menu",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_menu",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minus",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_minus",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pause",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_pause",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pc",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_pc",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "play",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_play",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "plug",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_plug",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "plus",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_plus",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pulse",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_pulse",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_right",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rotate",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_rotate",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "router",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_router",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_search",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "server",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_server",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "shield",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_shield",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "star",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_star",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subnet",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_subnet",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "switch",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_switch",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "terminal",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_terminal",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "topo",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_topo",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "trash",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_trash",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "trophy",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_trophy",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "up",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_up",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "vlan",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_vlan",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "warn",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_warn",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wrench",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "icon_wrench",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "objectsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": [
+      {
+        "objectName": "FloorSlab"
+      },
+      {
+        "objectName": "WallLong"
+      },
+      {
+        "objectName": "WallLongW"
+      },
+      {
+        "objectName": "RackBody"
+      },
+      {
+        "objectName": "RackBody2"
+      },
+      {
+        "objectName": "DevRouter"
+      },
+      {
+        "objectName": "DevSwitch"
+      },
+      {
+        "objectName": "DevHub"
+      },
+      {
+        "objectName": "DevIsp"
+      },
+      {
+        "objectName": "DevServer"
+      },
+      {
+        "objectName": "PcShell"
+      },
+      {
+        "objectName": "PcScreen"
+      },
+      {
+        "objectName": "PcScreenAdmin"
+      },
+      {
+        "objectName": "PcScreenLab"
+      },
+      {
+        "objectName": "PcScreenTamu"
+      },
+      {
+        "objectName": "PcBase"
+      },
+      {
+        "objectName": "Pad"
+      },
+      {
+        "objectName": "Cell"
+      },
+      {
+        "objectName": "Zone"
+      },
+      {
+        "objectName": "Cable"
+      },
+      {
+        "objectName": "Packet"
+      },
+      {
+        "objectName": "LedBit"
+      },
+      {
+        "objectName": "Beam"
+      },
+      {
+        "objectName": "UiPanel"
+      },
+      {
+        "objectName": "UiPanelFlat"
+      },
+      {
+        "objectName": "UiBtn"
+      },
+      {
+        "objectName": "UiBtnGhost"
+      },
+      {
+        "objectName": "UiChip"
+      },
+      {
+        "objectName": "UiShadow"
+      },
+      {
+        "objectName": "UiGlow"
+      },
+      {
+        "objectName": "UiDot"
+      },
+      {
+        "objectName": "UiRing"
+      },
+      {
+        "objectName": "UiSolid"
+      },
+      {
+        "objectName": "UiVignette"
+      },
+      {
+        "objectName": "UiGradV"
+      },
+      {
+        "objectName": "UiGradH"
+      },
+      {
+        "objectName": "UiLogo"
+      },
+      {
+        "objectName": "TxtHead"
+      },
+      {
+        "objectName": "TxtHeadS"
+      },
+      {
+        "objectName": "TxtBody"
+      },
+      {
+        "objectName": "TxtBodyB"
+      },
+      {
+        "objectName": "TxtMono"
+      },
+      {
+        "objectName": "TxtMonoB"
+      },
+      {
+        "objectName": "TxtDisp"
+      },
+      {
+        "objectName": "TxtDispM"
+      },
+      {
+        "objectName": "UiIcon"
+      }
+    ]
+  },
+  "objectsGroups": [],
+  "variables": [],
+  "layouts": [
+    {
+      "b": 20,
+      "disableInputWhenNotFocused": true,
+      "mangledName": "Menu",
+      "name": "Menu",
+      "r": 7,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": true,
+      "title": "Rack & Route",
+      "v": 11,
+      "uiSettings": {},
+      "objectsGroups": [],
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsFolderStructure": {
+        "folderName": "__ROOT"
+      },
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "DepartScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "RackRoute::InitScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "RackRoute::UpdateScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 9000,
+          "camera3DFieldOfView": 42,
+          "camera3DNearPlaneDistance": 20,
+          "cameraType": "perspective",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": [
+            {
+              "effectType": "Scene3D::HemisphereLight",
+              "name": "Hemi",
+              "doubleParameters": {
+                "elevation": 60,
+                "intensity": 0.62,
+                "rotation": 0
+              },
+              "stringParameters": {
+                "groundColor": "34;42;78",
+                "skyColor": "176;204;255"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::DirectionalLight",
+              "name": "Sun",
+              "doubleParameters": {
+                "distanceFromCamera": 2200,
+                "elevation": 52,
+                "frustumSize": 1800,
+                "intensity": 0.95,
+                "rotation": 28
+              },
+              "stringParameters": {
+                "color": "255;243;226"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::LinearFog",
+              "name": "Fog",
+              "doubleParameters": {
+                "far": 4200,
+                "near": 1500
+              },
+              "stringParameters": {
+                "color": "7;11;20"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::Bloom",
+              "name": "Bloom",
+              "doubleParameters": {
+                "radius": 0.55,
+                "strength": 0.32,
+                "threshold": 0.9
+              },
+              "stringParameters": {},
+              "booleanParameters": {}
+            }
+          ]
+        },
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 3,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "HUD",
+          "renderingType": "2d",
+          "visibility": true,
+          "cameras": [],
+          "effects": []
+        },
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 3,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "Modal",
+          "renderingType": "2d",
+          "visibility": true,
+          "cameras": [],
+          "effects": []
+        }
+      ],
+      "behaviorsSharedData": [
+        {
+          "name": "Animation",
+          "type": "AnimatableCapability::AnimatableBehavior"
+        },
+        {
+          "name": "Effect",
+          "type": "EffectCapability::EffectBehavior"
+        },
+        {
+          "name": "Flippable",
+          "type": "FlippableCapability::FlippableBehavior"
+        },
+        {
+          "name": "Object3D",
+          "type": "Scene3D::Base3DBehavior"
+        },
+        {
+          "name": "Opacity",
+          "type": "OpacityCapability::OpacityBehavior"
+        },
+        {
+          "name": "Resizable",
+          "type": "ResizableCapability::ResizableBehavior"
+        },
+        {
+          "name": "Scale",
+          "type": "ScalableCapability::ScalableBehavior"
+        },
+        {
+          "name": "Text",
+          "type": "TextContainerCapability::TextContainerBehavior"
+        }
+      ]
+    },
+    {
+      "b": 20,
+      "disableInputWhenNotFocused": true,
+      "mangledName": "Game",
+      "name": "Game",
+      "r": 7,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": true,
+      "title": "Rack & Route",
+      "v": 11,
+      "uiSettings": {},
+      "objectsGroups": [],
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsFolderStructure": {
+        "folderName": "__ROOT"
+      },
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "DepartScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "RackRoute::InitScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "RackRoute::UpdateScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 9000,
+          "camera3DFieldOfView": 42,
+          "camera3DNearPlaneDistance": 20,
+          "cameraType": "perspective",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": [
+            {
+              "effectType": "Scene3D::HemisphereLight",
+              "name": "Hemi",
+              "doubleParameters": {
+                "elevation": 60,
+                "intensity": 0.62,
+                "rotation": 0
+              },
+              "stringParameters": {
+                "groundColor": "34;42;78",
+                "skyColor": "176;204;255"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::DirectionalLight",
+              "name": "Sun",
+              "doubleParameters": {
+                "distanceFromCamera": 2200,
+                "elevation": 52,
+                "frustumSize": 1800,
+                "intensity": 0.95,
+                "rotation": 28
+              },
+              "stringParameters": {
+                "color": "255;243;226"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::LinearFog",
+              "name": "Fog",
+              "doubleParameters": {
+                "far": 4200,
+                "near": 1500
+              },
+              "stringParameters": {
+                "color": "7;11;20"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::Bloom",
+              "name": "Bloom",
+              "doubleParameters": {
+                "radius": 0.55,
+                "strength": 0.32,
+                "threshold": 0.9
+              },
+              "stringParameters": {},
+              "booleanParameters": {}
+            }
+          ]
+        },
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 3,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "Labels",
+          "renderingType": "2d",
+          "visibility": true,
+          "cameras": [],
+          "effects": []
+        },
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 3,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "HUD",
+          "renderingType": "2d",
+          "visibility": true,
+          "cameras": [],
+          "effects": []
+        },
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 3,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "Modal",
+          "renderingType": "2d",
+          "visibility": true,
+          "cameras": [],
+          "effects": []
+        }
+      ],
+      "behaviorsSharedData": [
+        {
+          "name": "Animation",
+          "type": "AnimatableCapability::AnimatableBehavior"
+        },
+        {
+          "name": "Effect",
+          "type": "EffectCapability::EffectBehavior"
+        },
+        {
+          "name": "Flippable",
+          "type": "FlippableCapability::FlippableBehavior"
+        },
+        {
+          "name": "Object3D",
+          "type": "Scene3D::Base3DBehavior"
+        },
+        {
+          "name": "Opacity",
+          "type": "OpacityCapability::OpacityBehavior"
+        },
+        {
+          "name": "Resizable",
+          "type": "ResizableCapability::ResizableBehavior"
+        },
+        {
+          "name": "Scale",
+          "type": "ScalableCapability::ScalableBehavior"
+        },
+        {
+          "name": "Text",
+          "type": "TextContainerCapability::TextContainerBehavior"
+        }
+      ]
+    }
+  ],
+  "externalEvents": [],
+  "eventsFunctionsExtensions": [
+    {
+      "author": "",
+      "category": "Game",
+      "dimension": "",
+      "extensionNamespace": "",
+      "fullName": "Rack & Route",
+      "gdevelopVersion": "",
+      "helpPath": "",
+      "iconUrl": "",
+      "name": "RackRoute",
+      "previewIconUrl": "",
+      "shortDescription": "Logika game Rack & Route (simulasi jaringan komputer).",
+      "version": "1.0.0",
+      "description": "Menjalankan kode JavaScript game (folder lib/): UI, dunia 3D, simulasi jaringan, dan alur bab. Aksi di bawah dipanggil dari event setiap scene.",
+      "tags": [],
+      "authorIds": [],
+      "dependencies": [],
+      "sourceFiles": [
+        {
+          "resourceName": "rr_core.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_ui.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_data.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_sim.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_world.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_menu.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_game.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "rr_modes.js",
+          "includePosition": "last"
+        }
+      ],
+      "globalVariables": [],
+      "sceneVariables": [],
+      "eventsFunctions": [
+        {
+          "description": "Membangun UI dan dunia 3D untuk scene yang sedang berjalan. Panggil sekali di awal scene.",
+          "fullName": "Mulai scene (Rack & Route)",
+          "functionType": "Action",
+          "name": "InitScene",
+          "sentence": "Mulai scene (Rack & Route)",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "RR.sceneInit(runtimeScene);",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": true
+            }
+          ],
+          "parameters": [],
+          "objectGroups": []
+        },
+        {
+          "description": "Menjalankan input, animasi, simulasi, dan kamera untuk setiap frame. Panggil di setiap frame.",
+          "fullName": "Perbarui scene (Rack & Route)",
+          "functionType": "Action",
+          "name": "UpdateScene",
+          "sentence": "Perbarui scene (Rack & Route)",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "RR.sceneUpdate(runtimeScene);",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": true
+            }
+          ],
+          "parameters": [],
+          "objectGroups": []
+        }
+      ],
+      "eventsFunctionsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "functionName": "InitScene"
+          },
+          {
+            "functionName": "UpdateScene"
+          }
+        ]
+      },
+      "eventsBasedBehaviors": [],
+      "eventsBasedObjects": []
+    }
+  ],
+  "externalLayouts": []
+}

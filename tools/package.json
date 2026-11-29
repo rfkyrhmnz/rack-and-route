@@ -1,0 +1,23 @@
+{
+  "name": "rack-and-route-tools",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Generator proyek GDevelop (game.json), aset prosedural, dan pengujian untuk Rack & Route.",
+  "dependencies": {
+    "@expo-google-fonts/inter": "0.4.2",
+    "@expo-google-fonts/jetbrains-mono": "0.4.1",
+    "@expo-google-fonts/orbitron": "0.4.2",
+    "@expo-google-fonts/rajdhani": "0.4.1",
+    "gdcore-tools": "2.0.0-gd-v5.6.269-autobuild"
+  },
+  "scripts": {
+    "assets": "node assets.mjs",
+    "build": "node build.mjs",
+    "test": "node test/sim.test.mjs",
+    "qa": "node qa/play_ch1.cjs && node qa/play_ch2.cjs && node qa/play_ch3.cjs && node qa/play_ch4.cjs && node qa/play_misc.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
