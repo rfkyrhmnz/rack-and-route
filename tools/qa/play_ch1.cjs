@@ -48,11 +48,11 @@ const BUILD = require('path').join(__dirname, '..', '..', 'build'), SH = require
 
     console.log('== finish: quiz + result (' + t() + ')');
     await q.clickBtn('Selesaikan Kontrak'); await q.frames(14);
-    q.check(/Kuis/.test((await q.ev(() => __qa.topModal())).title), 'quiz opens'); await q.shot('09_quiz');
+    q.check(/Kuis/i.test((await q.ev(() => __qa.topModal())).title), 'quiz opens'); await q.shot('09_quiz');
     await q.clickBtn('A.  '); await q.frames(5); await q.shot('10_quiz_answered'); await q.clickBtn('Soal Berikut'); await q.frames(16);
     await q.clickBtn('C.  '); await q.frames(5); await q.clickBtn('Lihat Hasil'); await q.frames(30);
     await q.wait(1800); await q.shot('11_result');
-    q.check(/Kontrak Selesai/.test((await q.ev(() => __qa.topModal())).title), 'result modal shown');
+    q.check(/Kontrak Selesai/i.test((await q.ev(() => __qa.topModal())).title), 'result modal shown');
     const rec = await q.ev(() => RR.store.chapter(1)); console.log('   stored:', JSON.stringify(rec)); q.check(rec.stars >= 1 && rec.score > 0, 'progress saved'); q.check((await q.ev(() => RR.store.data.unlocked)) >= 2, 'chapter 2 unlocked');
   } catch (e) { console.log('FAILED:', e.message); q.errors.push('[exception] ' + e.message); await q.shot('99_failure').catch(() => {}); }
   const rrErr = await q.ev(() => RR.errors).catch(() => []);

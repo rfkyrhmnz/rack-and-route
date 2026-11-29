@@ -22,22 +22,22 @@
     "name": "Rack & Route",
     "description": "Rack & Route — game simulasi 3D untuk belajar jaringan komputer: topologi, VLSM, VLAN/ACL, dan troubleshooting.",
     "author": "",
-    "windowWidth": 1280,
-    "windowHeight": 720,
+    "windowWidth": 1920,
+    "windowHeight": 1080,
     "latestCompilationDirectory": "",
     "maxFPS": 60,
     "minFPS": 20,
     "verticalSync": false,
     "platformSpecificAssets": {},
     "loadingScreen": {
-      "backgroundColor": 461588,
+      "backgroundColor": 263949,
       "backgroundFadeInDuration": 0.2,
       "backgroundImageResourceName": "",
       "gdevelopLogoStyle": "light",
       "logoAndProgressFadeInDuration": 0.2,
       "logoAndProgressLogoFadeInDelay": 0,
       "minDuration": 1.2,
-      "progressBarColor": 3718648,
+      "progressBarColor": 1696767,
       "progressBarHeight": 20,
       "progressBarMaxWidth": 200,
       "progressBarMinWidth": 40,
@@ -64,26 +64,34 @@
   "resources": {
     "resources": [
       {
-        "file": "assets/ui/ui_btn.png",
+        "file": "assets/ui/ui_btn_edge.png",
         "kind": "image",
         "metadata": "",
-        "name": "ui_btn",
+        "name": "ui_btn_edge",
         "smoothed": true,
         "userAdded": true
       },
       {
-        "file": "assets/ui/ui_btn_ghost.png",
+        "file": "assets/ui/ui_btn_edge_1x.png",
         "kind": "image",
         "metadata": "",
-        "name": "ui_btn_ghost",
+        "name": "ui_btn_edge_1x",
         "smoothed": true,
         "userAdded": true
       },
       {
-        "file": "assets/ui/ui_chip.png",
+        "file": "assets/ui/ui_btn_fill.png",
         "kind": "image",
         "metadata": "",
-        "name": "ui_chip",
+        "name": "ui_btn_fill",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_btn_fill_1x.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_btn_fill_1x",
         "smoothed": true,
         "userAdded": true
       },
@@ -120,6 +128,14 @@
         "userAdded": true
       },
       {
+        "file": "assets/ui/ui_gradvd.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_gradvd",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "assets/ui/ui_logo.png",
         "kind": "image",
         "metadata": "",
@@ -136,10 +152,26 @@
         "userAdded": true
       },
       {
+        "file": "assets/ui/ui_panel_1x.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_panel_1x",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "assets/ui/ui_panel_flat.png",
         "kind": "image",
         "metadata": "",
         "name": "ui_panel_flat",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_panel_flat_1x.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_panel_flat_1x",
         "smoothed": true,
         "userAdded": true
       },
@@ -152,10 +184,10 @@
         "userAdded": true
       },
       {
-        "file": "assets/ui/ui_shadow.png",
+        "file": "assets/ui/ui_scan.png",
         "kind": "image",
         "metadata": "",
-        "name": "ui_shadow",
+        "name": "ui_scan",
         "smoothed": true,
         "userAdded": true
       },
@@ -164,6 +196,38 @@
         "kind": "image",
         "metadata": "",
         "name": "ui_solid",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_tag_edge.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_tag_edge",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_tag_edge_1x.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_tag_edge_1x",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_tag_fill.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_tag_fill",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
+        "file": "assets/ui/ui_tag_fill_1x.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "ui_tag_fill_1x",
         "smoothed": true,
         "userAdded": true
       },
@@ -552,6 +616,14 @@
         "userAdded": true
       },
       {
+        "file": "assets/tex/tex_floor_glow.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "tex_floor_glow",
+        "smoothed": true,
+        "userAdded": true
+      },
+      {
         "file": "assets/tex/tex_floor_grid.png",
         "kind": "image",
         "metadata": "",
@@ -910,6 +982,44 @@
         "tint": "255;255;255",
         "isCastingShadow": false,
         "isReceivingShadow": true
+      }
+    },
+    {
+      "assetStoreId": "",
+      "name": "FloorGlow",
+      "type": "Scene3D::Cube3DObject",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "width": 960,
+        "height": 720,
+        "depth": 1,
+        "enableTextureTransparency": true,
+        "facesOrientation": "Y",
+        "frontFaceResourceName": "tex_floor_glow",
+        "backFaceResourceName": "ui_solid",
+        "backFaceUpThroughWhichAxisRotation": "X",
+        "leftFaceResourceName": "ui_solid",
+        "rightFaceResourceName": "ui_solid",
+        "topFaceResourceName": "ui_solid",
+        "bottomFaceResourceName": "ui_solid",
+        "frontFaceVisible": true,
+        "backFaceVisible": false,
+        "leftFaceVisible": false,
+        "rightFaceVisible": false,
+        "topFaceVisible": false,
+        "bottomFaceVisible": false,
+        "frontFaceResourceRepeat": true,
+        "backFaceResourceRepeat": false,
+        "leftFaceResourceRepeat": false,
+        "rightFaceResourceRepeat": false,
+        "topFaceResourceRepeat": false,
+        "bottomFaceResourceRepeat": false,
+        "materialType": "Basic",
+        "tint": "255;255;255",
+        "isCastingShadow": false,
+        "isReceivingShadow": false
       }
     },
     {
@@ -1750,16 +1860,112 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 28,
-      "height": 60,
-      "leftMargin": 28,
+      "bottomMargin": 42,
+      "height": 90,
+      "leftMargin": 42,
       "name": "UiPanel",
-      "rightMargin": 28,
+      "rightMargin": 42,
       "texture": "ui_panel",
+      "tiled": false,
+      "topMargin": 42,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 21,
+      "height": 90,
+      "leftMargin": 21,
+      "name": "UiPanelFlat",
+      "rightMargin": 21,
+      "texture": "ui_panel_flat",
+      "tiled": false,
+      "topMargin": 21,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 21,
+      "height": 90,
+      "leftMargin": 21,
+      "name": "UiBtnFill",
+      "rightMargin": 21,
+      "texture": "ui_btn_fill",
+      "tiled": false,
+      "topMargin": 21,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 21,
+      "height": 90,
+      "leftMargin": 21,
+      "name": "UiBtnEdge",
+      "rightMargin": 21,
+      "texture": "ui_btn_edge",
+      "tiled": false,
+      "topMargin": 21,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 12,
+      "height": 90,
+      "leftMargin": 12,
+      "name": "UiTagFill",
+      "rightMargin": 12,
+      "texture": "ui_tag_fill",
+      "tiled": false,
+      "topMargin": 12,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 12,
+      "height": 90,
+      "leftMargin": 12,
+      "name": "UiTagEdge",
+      "rightMargin": 12,
+      "texture": "ui_tag_edge",
+      "tiled": false,
+      "topMargin": 12,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 28,
+      "height": 90,
+      "leftMargin": 28,
+      "name": "UiPanel1x",
+      "rightMargin": 28,
+      "texture": "ui_panel_1x",
       "tiled": false,
       "topMargin": 28,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1767,79 +1973,79 @@
     {
       "assetStoreId": "",
       "bottomMargin": 14,
-      "height": 60,
+      "height": 90,
       "leftMargin": 14,
-      "name": "UiPanelFlat",
+      "name": "UiPanelFlat1x",
       "rightMargin": 14,
-      "texture": "ui_panel_flat",
+      "texture": "ui_panel_flat_1x",
       "tiled": false,
       "topMargin": 14,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 16,
-      "height": 60,
-      "leftMargin": 16,
-      "name": "UiBtn",
-      "rightMargin": 16,
-      "texture": "ui_btn",
+      "bottomMargin": 14,
+      "height": 90,
+      "leftMargin": 14,
+      "name": "UiBtnFill1x",
+      "rightMargin": 14,
+      "texture": "ui_btn_fill_1x",
       "tiled": false,
-      "topMargin": 16,
+      "topMargin": 14,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 16,
-      "height": 60,
-      "leftMargin": 16,
-      "name": "UiBtnGhost",
-      "rightMargin": 16,
-      "texture": "ui_btn_ghost",
+      "bottomMargin": 14,
+      "height": 90,
+      "leftMargin": 14,
+      "name": "UiBtnEdge1x",
+      "rightMargin": 14,
+      "texture": "ui_btn_edge_1x",
       "tiled": false,
-      "topMargin": 16,
+      "topMargin": 14,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 15,
-      "height": 60,
-      "leftMargin": 15,
-      "name": "UiChip",
-      "rightMargin": 15,
-      "texture": "ui_chip",
+      "bottomMargin": 8,
+      "height": 90,
+      "leftMargin": 8,
+      "name": "UiTagFill1x",
+      "rightMargin": 8,
+      "texture": "ui_tag_fill_1x",
       "tiled": false,
-      "topMargin": 15,
+      "topMargin": 8,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 60,
-      "height": 120,
-      "leftMargin": 60,
-      "name": "UiShadow",
-      "rightMargin": 60,
-      "texture": "ui_shadow",
+      "bottomMargin": 8,
+      "height": 90,
+      "leftMargin": 8,
+      "name": "UiTagEdge1x",
+      "rightMargin": 8,
+      "texture": "ui_tag_edge_1x",
       "tiled": false,
-      "topMargin": 60,
+      "topMargin": 8,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 120,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1847,7 +2053,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiGlow",
       "rightMargin": 0,
@@ -1855,7 +2061,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1863,7 +2069,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiDot",
       "rightMargin": 0,
@@ -1871,7 +2077,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1879,7 +2085,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiRing",
       "rightMargin": 0,
@@ -1887,7 +2093,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1895,7 +2101,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiSolid",
       "rightMargin": 0,
@@ -1903,7 +2109,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1911,7 +2117,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiVignette",
       "rightMargin": 0,
@@ -1919,7 +2125,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1927,7 +2133,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiGradV",
       "rightMargin": 0,
@@ -1935,7 +2141,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1943,7 +2149,7 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiGradH",
       "rightMargin": 0,
@@ -1951,7 +2157,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -1959,7 +2165,39 @@
     {
       "assetStoreId": "",
       "bottomMargin": 0,
-      "height": 60,
+      "height": 90,
+      "leftMargin": 0,
+      "name": "UiGradVd",
+      "rightMargin": 0,
+      "texture": "ui_gradvd",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 90,
+      "leftMargin": 0,
+      "name": "UiScan",
+      "rightMargin": 0,
+      "texture": "ui_scan",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 150,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 90,
       "leftMargin": 0,
       "name": "UiLogo",
       "rightMargin": 0,
@@ -1967,7 +2205,7 @@
       "tiled": false,
       "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
-      "width": 100,
+      "width": 150,
       "variables": [],
       "effects": [],
       "behaviors": []
@@ -2278,6 +2516,49 @@
       "bold": false,
       "italic": false,
       "name": "TxtDispM",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "",
+      "font": "Orbitron-700Bold",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "",
+        "font": "Orbitron-700Bold",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "TxtTech",
       "smoothed": true,
       "type": "TextObject::Text",
       "underlined": false,
@@ -3670,6 +3951,9 @@
         "objectName": "FloorSlab"
       },
       {
+        "objectName": "FloorGlow"
+      },
+      {
         "objectName": "WallLong"
       },
       {
@@ -3742,16 +4026,34 @@
         "objectName": "UiPanelFlat"
       },
       {
-        "objectName": "UiBtn"
+        "objectName": "UiBtnFill"
       },
       {
-        "objectName": "UiBtnGhost"
+        "objectName": "UiBtnEdge"
       },
       {
-        "objectName": "UiChip"
+        "objectName": "UiTagFill"
       },
       {
-        "objectName": "UiShadow"
+        "objectName": "UiTagEdge"
+      },
+      {
+        "objectName": "UiPanel1x"
+      },
+      {
+        "objectName": "UiPanelFlat1x"
+      },
+      {
+        "objectName": "UiBtnFill1x"
+      },
+      {
+        "objectName": "UiBtnEdge1x"
+      },
+      {
+        "objectName": "UiTagFill1x"
+      },
+      {
+        "objectName": "UiTagEdge1x"
       },
       {
         "objectName": "UiGlow"
@@ -3773,6 +4075,12 @@
       },
       {
         "objectName": "UiGradH"
+      },
+      {
+        "objectName": "UiGradVd"
+      },
+      {
+        "objectName": "UiScan"
       },
       {
         "objectName": "UiLogo"
@@ -3802,6 +4110,9 @@
         "objectName": "TxtDispM"
       },
       {
+        "objectName": "TxtTech"
+      },
+      {
         "objectName": "UiIcon"
       }
     ]
@@ -3810,15 +4121,15 @@
   "variables": [],
   "layouts": [
     {
-      "b": 20,
+      "b": 13,
       "disableInputWhenNotFocused": true,
       "mangledName": "Menu",
       "name": "Menu",
-      "r": 7,
+      "r": 4,
       "standardSortMethod": true,
       "stopSoundsOnStartup": true,
       "title": "Rack & Route",
-      "v": 11,
+      "v": 7,
       "uiSettings": {},
       "objectsGroups": [],
       "variables": [],
@@ -3932,7 +4243,7 @@
                 "near": 1500
               },
               "stringParameters": {
-                "color": "7;11;20"
+                "color": "4;7;13"
               },
               "booleanParameters": {}
             },
@@ -3940,9 +4251,9 @@
               "effectType": "Scene3D::Bloom",
               "name": "Bloom",
               "doubleParameters": {
-                "radius": 0.55,
-                "strength": 0.32,
-                "threshold": 0.9
+                "radius": 0.6,
+                "strength": 0.5,
+                "threshold": 0.8
               },
               "stringParameters": {},
               "booleanParameters": {}
@@ -4022,15 +4333,15 @@
       ]
     },
     {
-      "b": 20,
+      "b": 13,
       "disableInputWhenNotFocused": true,
       "mangledName": "Game",
       "name": "Game",
-      "r": 7,
+      "r": 4,
       "standardSortMethod": true,
       "stopSoundsOnStartup": true,
       "title": "Rack & Route",
-      "v": 11,
+      "v": 7,
       "uiSettings": {},
       "objectsGroups": [],
       "variables": [],
@@ -4144,7 +4455,7 @@
                 "near": 1500
               },
               "stringParameters": {
-                "color": "7;11;20"
+                "color": "4;7;13"
               },
               "booleanParameters": {}
             },
@@ -4152,9 +4463,9 @@
               "effectType": "Scene3D::Bloom",
               "name": "Bloom",
               "doubleParameters": {
-                "radius": 0.55,
-                "strength": 0.32,
-                "threshold": 0.9
+                "radius": 0.6,
+                "strength": 0.5,
+                "threshold": 0.8
               },
               "stringParameters": {},
               "booleanParameters": {}

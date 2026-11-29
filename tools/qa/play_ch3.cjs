@@ -1,7 +1,7 @@
 const { launch } = require('./lib.cjs');
 const SH = require('path').join(require('os').tmpdir(), 'rr-qa', 'qa3');
 (async () => {
-  const q = await launch(require('path').join(__dirname, '..', '..', 'build'), { shots: SH, query: '?chapter=3' });
+  const q = await launch(require('path').join(__dirname, '..', '..', 'build'), { shots: SH, lowfx: true, query: '?chapter=3' });
   try {
     await q.page.waitForFunction(() => RR.sceneName === 'Game' && RR.game.st, null, { timeout: 240000, polling: 400 }); await q.frames(8);
     await q.clickBtn('MULAI'); await q.frames(12);
@@ -20,14 +20,14 @@ const SH = require('path').join(require('os').tmpdir(), 'rr-qa', 'qa3');
     await click(await q.ev(() => __qa.toggle(0))); await q.frames(5);
     o = await q.ev(() => __qa.obj()); q.check(o.obj.route === true, 'inter-VLAN routing enabled');
     console.log('== run tests WITHOUT ACL: guests must leak into Admin/Lab');
-    await q.clickBtn('Uji Konektivitas'); await q.page.waitForFunction(() => { const m = RR.ui.topScope(); return m && m.card && /Hasil Uji/.test(m.card.title.t.getString()); }, null, { timeout: 240000, polling: 400 }); await q.frames(8); await q.shot('04_results_noacl');
+    await q.clickBtn('Uji Konektivitas'); await q.page.waitForFunction(() => { const m = RR.ui.topScope(); return m && m.card && /Hasil Uji/i.test(m.card.title.raw); }, null, { timeout: 240000, polling: 400 }); await q.frames(8); await q.shot('04_results_noacl');
     const t1 = await q.ev(() => RR.game.st.ev.tests.filter((t) => !t.pass).map((t) => t.test.id)); console.log('   failing tests:', JSON.stringify(t1));
     q.check(t1.includes(5) && t1.includes(6), 'tests 5 & 6 (guest -> admin/lab) FAIL without ACL');
     await q.clickBtn('Tutup'); await q.frames(10);
     console.log('== enable ACL and re-run');
     await click(await q.ev(() => __qa.toggle(1))); await q.frames(5);
     q.check((await q.ev(() => RR.game.st.ui.contract.fin.enabled)) === false, 'finish disabled until re-tested after a change');
-    await q.clickBtn('Uji'); await q.page.waitForFunction(() => { const m = RR.ui.topScope(); return m && m.card && /Hasil Uji/.test(m.card.title.t.getString()); }, null, { timeout: 240000, polling: 400 }); await q.frames(8); await q.shot('05_results_ok');
+    await q.clickBtn('Uji'); await q.page.waitForFunction(() => { const m = RR.ui.topScope(); return m && m.card && /Hasil Uji/i.test(m.card.title.raw); }, null, { timeout: 240000, polling: 400 }); await q.frames(8); await q.shot('05_results_ok');
     const pass = await q.ev(() => RR.game.st.ev.tests.filter((t) => t.pass).length); q.check(pass === 8, 'all 8 tests pass (8/8)');
     await q.clickBtn('Tutup'); await q.frames(10);
     o = await q.ev(() => __qa.obj()); console.log('   objectives', JSON.stringify(o.obj)); q.check(o.obj.acl && o.obj.all && o.reqOk, 'all objectives incl. bonus met');

@@ -29,30 +29,40 @@ const FONTS = [
 // ---- image specs: [folder, name, w, h, generator, args] ----------------------------------------
 const S = [];
 const add = (folder, name, w, h, fn, args = {}) => S.push({ folder, name, w, h, fn, args });
-// UI
-add("ui", "ui_panel", 128, 128, "panel");
-add("ui", "ui_panel_flat", 64, 64, "panelFlat");
-add("ui", "ui_btn", 96, 60, "btn");
-add("ui", "ui_btn_ghost", 96, 60, "btnGhost");
-add("ui", "ui_chip", 64, 32, "chip");
-add("ui", "ui_shadow", 160, 160, "shadow");
-add("ui", "ui_glow", 128, 128, "glow");
-add("ui", "ui_dot", 32, 32, "dot");
-add("ui", "ui_ring", 64, 64, "ring");
+// UI (generated at 1.5x: RR.S = 1.5, game resolution 1920x1080)
+add("ui", "ui_panel", 192, 192, "panel");
+add("ui", "ui_panel_flat", 96, 96, "panelFlat");
+add("ui", "ui_btn_fill", 144, 90, "btnFill");
+add("ui", "ui_btn_edge", 144, 90, "btnEdge");
+add("ui", "ui_tag_fill", 72, 54, "tagFill");
+add("ui", "ui_tag_edge", 72, 54, "tagEdge");
+// 1x variants (for the 1280x720 render mode): same art drawn at 1.5x then downscaled
+add("ui", "ui_panel_1x", 128, 128, "panel", { __down: 1.5 });
+add("ui", "ui_panel_flat_1x", 64, 64, "panelFlat", { __down: 1.5 });
+add("ui", "ui_btn_fill_1x", 96, 60, "btnFill", { __down: 1.5 });
+add("ui", "ui_btn_edge_1x", 96, 60, "btnEdge", { __down: 1.5 });
+add("ui", "ui_tag_fill_1x", 48, 36, "tagFill", { __down: 1.5 });
+add("ui", "ui_tag_edge_1x", 48, 36, "tagEdge", { __down: 1.5 });
+add("ui", "ui_glow", 192, 192, "glow");
+add("ui", "ui_dot", 48, 48, "dot");
+add("ui", "ui_ring", 96, 96, "ring");
 add("ui", "ui_solid", 8, 8, "solid");
-add("ui", "ui_vignette", 1280, 720, "vignette");
-add("ui", "ui_gradv", 8, 128, "gradV");
-add("ui", "ui_gradh", 128, 8, "gradH");
-add("ui", "ui_logo", 128, 128, "logo");
+add("ui", "ui_vignette", 960, 540, "vignette");
+add("ui", "ui_gradv", 8, 192, "gradV");
+add("ui", "ui_gradh", 192, 8, "gradH");
+add("ui", "ui_gradvd", 8, 192, "gradVd");
+add("ui", "ui_scan", 256, 12, "scan");
+add("ui", "ui_logo", 192, 192, "logo");
 // icons (names must match ICONS in draw_helpers.js)
 const ICON_NAMES = [
   "router", "switch", "hub", "pc", "server", "isp", "plug", "trash", "cursor", "play", "check", "cross", "warn", "info", "help", "coin",
   "star", "lock", "left", "right", "up", "down", "plus", "minus", "book", "home", "pause", "shield", "vlan", "subnet", "clock", "bolt",
   "terminal", "search", "pulse", "topo", "rotate", "menu", "flag", "trophy", "mail", "gear", "download", "eye", "wrench", "cable",
 ];
-ICON_NAMES.forEach((n) => add("icons", "icon_" + n, 64, 64, "icon", { name: n, lw: 2.1 }));
+ICON_NAMES.forEach((n) => add("icons", "icon_" + n, 96, 96, "icon", { name: n, lw: 2.1 }));
 // 3D textures
 add("tex", "tex_floor_grid", 240, 240, "floorGrid");
+add("tex", "tex_floor_glow", 360, 360, "floorGlow");
 add("tex", "tex_wall", 256, 250, "wall");
 add("tex", "tex_metal", 128, 128, "metal");
 add("tex", "tex_rack_front", 128, 256, "rackFront", { seed: 5 });
@@ -85,7 +95,7 @@ for (const pkg of ["rajdhani", "inter", "jetbrains-mono", "orbitron"]) {
 
 await withCanvas(async (render) => {
   for (const s of S) {
-    const png = await render(s.w, s.h, helpers, `await D.${s.fn}(ctx, w, h, args);`, s.args);
+    const png = await render(s.w, s.h, helpers, `await __draw('${s.fn}', ctx, w, h, args);`, s.args);
     writeFileSync(join(ASSETS, s.folder, s.name + ".png"), png);
   }
   // QA-only contact sheet of all icons (not part of the game)

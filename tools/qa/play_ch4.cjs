@@ -1,7 +1,7 @@
 const { launch } = require('./lib.cjs');
 const SH = require('path').join(require('os').tmpdir(), 'rr-qa', 'qa4');
 (async () => {
-  const q = await launch(require('path').join(__dirname, '..', '..', 'build'), { shots: SH, query: '?chapter=4' });
+  const q = await launch(require('path').join(__dirname, '..', '..', 'build'), { shots: SH, lowfx: true, query: '?chapter=4' });
   try {
     await q.page.waitForFunction(() => RR.sceneName === 'Game' && RR.game.st, null, { timeout: 240000, polling: 400 }); await q.frames(8);
     await q.clickBtn('MULAI'); await q.frames(14);

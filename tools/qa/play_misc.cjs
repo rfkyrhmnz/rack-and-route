@@ -1,17 +1,17 @@
 const { launch } = require('./lib.cjs');
 const SH = require('path').join(require('os').tmpdir(), 'rr-qa', 'qa_misc');
 (async () => {
-  const q = await launch(require('path').join(__dirname, '..', '..', 'build'), { shots: SH, query: '?chapter=1' });
+  const q = await launch(require('path').join(__dirname, '..', '..', 'build'), { shots: SH, lowfx: true, query: '?chapter=1' });
   try {
     await q.page.waitForFunction(() => RR.sceneName === 'Game' && RR.game.st, null, { timeout: 240000, polling: 400 }); await q.frames(8);
     await q.clickBtn('MULAI'); await q.frames(12);
-    const top = () => q.ev(() => { const m = RR.ui.topScope(); return m ? m.card.title.t.getString() : null; });
+    const top = () => q.ev(() => { const m = RR.ui.topScope(); return m ? m.card.title.raw : null; });
     console.log('== pause / hint / briefing');
-    await q.key('Escape'); await q.frames(10); q.check(/Jeda/.test(await top()), 'Esc opens pause'); await q.shot('01_pause');
+    await q.key('Escape'); await q.frames(10); q.check(/Jeda/i.test(await top()), 'Esc opens pause'); await q.shot('01_pause');
     await q.clickBtn('Lanjutkan'); await q.frames(12); q.check((await top()) === null, 'resume closes pause');
-    await q.clickBtn('Petunjuk'); await q.frames(12); q.check(/Petunjuk/.test(await top()), 'hint modal opens'); await q.shot('02_hint'); await q.clickBtn('Oke'); await q.frames(10);
+    await q.clickBtn('Petunjuk'); await q.frames(12); q.check(/Petunjuk/i.test(await top()), 'hint modal opens'); await q.shot('02_hint'); await q.clickBtn('Oke'); await q.frames(10);
     q.check((await q.ev(() => RR.game.st.hints)) === 1, 'hint counted (penalty)');
-    await q.clickBtn('Misi'); await q.frames(12); q.check(/Briefing/.test(await top()), 'mission briefing can be reopened'); await q.clickBtn('Tutup'); await q.frames(10);
+    await q.clickBtn('Misi'); await q.frames(12); q.check(/Briefing/i.test(await top()), 'mission briefing can be reopened'); await q.clickBtn('Tutup'); await q.frames(10);
     console.log('== tools, hotkeys, errors');
     await q.key('1'); await q.frames(4); q.check((await q.ev(() => RR.game.st.tool)) === 'place:hub', 'hotkey 1 arms Hub placement');
     await q.key('Escape'); await q.frames(6); q.check((await q.ev(() => RR.game.st.tool)) === 'select', 'Esc cancels tool (no pause)'); q.check((await top()) === null, 'no modal after cancelling tool');

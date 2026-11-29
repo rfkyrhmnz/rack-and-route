@@ -1,2 +1,3 @@
-// Resolve Playwright from the project's own node_modules first, then fall back to a global install.
-module.exports = (() => { try { return require('playwright'); } catch (e) { return require('/opt/node-tools/node_modules/playwright'); } })();
+// Resolve Playwright: prefer a pre-installed copy that matches the pre-installed browsers (cloud sandbox),
+// otherwise use the project's own devDependency (`npm install` + `npx playwright install chromium`).
+module.exports = (() => { try { return require('/opt/node-tools/node_modules/playwright'); } catch (e) { return require('playwright'); } })();

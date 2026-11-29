@@ -48,17 +48,18 @@
     // floor (incl. the rack aisle row r = -1) + north/west walls: one slab each, textures repeat per cell
     const fw = cols * CELL, fh = (rows + 1) * CELL;
     W.decor.push(mk('FloorSlab', fw / 2, fh / 2 - CELL, -16, fw, fh));
+    W.decor.push(mk('FloorGlow', fw / 2, fh / 2 - CELL, 0.12, fw, fh)); // unlit neon grid lines (Bloom makes them glow)
     const nw = (cols + 1) * CELL + 20; W.decor.push(mk('WallLong', (fw - CELL - 20) / 2, -CELL - 10, 0, nw, 20));
     const y0 = -CELL - 20, y1 = rows * CELL; W.decor.push(mk('WallLongW', -10, (y0 + y1) / 2, 0, 20, y1 - y0));
     // wall light strips
-    for (let c = 0; c < cols; c += 2) { const b = mk('Beam', cellX(c) + CELL / 2, -CELL + 1, 212, 220, 5, 4, '#38BDF8'); W.decor.push(b); }
+    for (let c = 0; c < cols; c += 2) { const b = mk('Beam', cellX(c) + CELL / 2, -CELL + 1, 212, 220, 5, 4, pal.accent); W.decor.push(b); }
     if (opts.racks !== false) {
       for (let c = 0; c < cols; c += 1) {
         if ((opts.rackGap || []).includes(c)) continue;
         const rk = mk((c % 3 === 1) ? 'RackBody2' : 'RackBody', cellX(c), -CELL / 2 - 4, 0);
         W.decor.push(rk);
         // blinking LED bits
-        for (let k = 0; k < 3; k++) { const led = mk('LedBit', cellX(c) - 26 + k * 24, -CELL / 2 - 4 + 37, 40 + ((c * 37 + k * 53) % 120), null, null, null, k === 1 ? '#34D399' : '#38BDF8'); led.__ph = (c * 1.7 + k) % 6; W.decor.push(led); }
+        for (let k = 0; k < 3; k++) { const led = mk('LedBit', cellX(c) - 26 + k * 24, -CELL / 2 - 4 + 37, 40 + ((c * 37 + k * 53) % 120), null, null, null, k === 1 ? pal.good : pal.accent); led.__ph = (c * 1.7 + k) % 6; W.decor.push(led); }
       }
     }
     // camera framing for the grid
@@ -143,7 +144,7 @@
   };
 
   // ------------------------------------------------------------------ devices ----
-  const LED = { ok: '#34D399', warn: '#FBBF24', bad: '#F87171', dim: '#5B6B86', info: '#38BDF8' };
+  const LED = { ok: pal.good, warn: pal.warn, bad: pal.bad, dim: pal.dim, info: pal.accent };
   W.addDevice = function (kind, c, r, o = {}) {
     const K = KIND[kind], cx = cellX(c), cy = cellY(r);
     const d = { id: o.id || kind + '_' + (W.devices.length + 1) + '_' + Math.floor(Math.random() * 1e4), kind, c, r, x: cx, y: cy, name: o.name || K.label, parts: [], status: 'dim', selected: false, hover: false, data: o.data || {}, dept: o.dept || null, fixed: !!o.fixed, top: K.h, bob: 0, born: W.t };
@@ -165,7 +166,7 @@
     d.pickMeshes = function () { return this.parts.map((p) => p.get3DRendererObject()); };
     d.setStatus = function (s) { this.status = s; this._ledDirty = true; this.refresh(); };
     d.refresh = function () {
-      const col = this.selected ? '#FFFFFF' : this.hover ? RR.mix(this.accent, '#FFFFFF', 0.45) : this.status === 'bad' ? '#F87171' : this.status === 'warn' ? '#FBBF24' : this.accent;
+      const col = this.selected ? '#FFFFFF' : this.hover ? RR.mix(this.accent, '#FFFFFF', 0.45) : this.status === 'bad' ? pal.bad : this.status === 'warn' ? pal.warn : this.accent;
       this.pad.setColor(RR.rgb(this.selected ? pal.accent : col));
     };
     d.setName = function (s) { this.name = s; if (this.lbl) this.lbl.name.set(s); };
@@ -174,7 +175,7 @@
     // floating label (name + led + optional sub line)
     if (W.labelsOn && o.label !== false) {
       const L = new RR.ui.Group(W.labelLayer);
-      L.bg = RR.ui.rect({ kind: 'chip', x: 0, y: 0, w: 70, h: 24, color: '#0B1426', opacity: 215, layer: W.labelLayer });
+      L.bg = RR.ui.rect({ kind: 'tag', x: 0, y: 0, w: 70, h: 24, color: pal.fillDark, opacity: 215, layer: W.labelLayer });
       L.dot = RR.ui.rect({ kind: 'dot', x: 0, y: 0, w: 9, h: 9, color: LED.dim, layer: W.labelLayer });
       L.name = RR.ui.text({ x: 0, y: 0, text: d.name, size: 15, font: 'headS', color: pal.text, layer: W.labelLayer });
       L.sub = RR.ui.text({ x: 0, y: 0, text: '', size: 12, font: 'mono', color: pal.muted, layer: W.labelLayer });
@@ -229,7 +230,7 @@
   W.sendAlong = function (pts, o = {}) {
     if (!pts || pts.length < 2) { o.onDone && o.onDone(); return null; }
     let total = 0; const segLen = []; for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y); segLen.push(l); total += l; }
-    const sz = o.size || 15, obj = mk('Packet', pts[0].x, pts[0].y, o.z || 15, sz, sz, sz, o.color || '#BFEFFF');
+    const sz = o.size || 15, obj = mk('Packet', pts[0].x, pts[0].y, o.z || 15, sz, sz, sz, o.color || '#C9F7FF');
     const p = { obj, pts, segLen, total, d: 0, speed: o.speed || 330, onDone: o.onDone, sz, dead: false };
     W.packets.push(p); return p;
   };

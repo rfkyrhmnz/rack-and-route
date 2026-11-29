@@ -15,7 +15,7 @@ const BUILD = process.env.RR_BUILD_DIR || join(ROOT, "build");
 const FX = ["hemi", "sun", "fog", "bloom"]; // layer effects enabled on both scenes
 const NO_EXPORT = process.argv.includes("--no-export");
 
-const W = 1280, H = 720;
+const W = 1920, H = 1080; // physical resolution; the UI is laid out in logical 1280x720 and scaled by RR.S = 1.5
 const hex = (h) => parseInt(h.replace("#", ""), 16);
 
 // ----------------------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ project.setMaximumFPS(60);
 project.setMinimumFPS(20);
 
 // loading screen look (the GDevelop logo/watermark are intentionally left at their defaults)
-project.getLoadingScreen().setBackgroundColor(hex("#070B14")).setProgressBarColor(hex("#38BDF8")).setMinDuration(1.2);
+project.getLoadingScreen().setBackgroundColor(hex("#04070D")).setProgressBarColor(hex("#19E3FF")).setMinDuration(1.2);
 project.getWatermark().setPlacement("bottom-right");
 
 // ----------------------------------------------------------------------------------------------
@@ -121,6 +121,7 @@ const ALL_BUT = (...keep) => Object.keys(FACE).filter((k) => !keep.includes(k));
 
 // floor / room: ONE slab per surface with a repeated texture (≈400 fewer draw calls than per-cell tiles)
 cube("FloorSlab", { w: 960, h: 720, d: 16, faces: { up: "tex_floor_grid", north: "tex_metal", south: "tex_metal", west: "tex_metal", east: "tex_metal" }, repeat: ["up"], hide: ["down"], cast: false });
+cube("FloorGlow", { w: 960, h: 720, d: 1, faces: { up: "tex_floor_glow" }, repeat: ["up"], hide: ALL_BUT("up"), mat: "Basic", transparent: true, cast: false, receive: false });
 cube("WallLong", { w: 960, h: 20, d: 250, faces: { south: "tex_wall", up: "tex_metal", west: "tex_metal", east: "tex_metal", north: "tex_metal" }, repeat: ["south"], hide: ["down"], cast: false });
 cube("WallLongW", { w: 20, h: 720, d: 250, faces: { east: "tex_wall", up: "tex_metal", north: "tex_metal", south: "tex_metal", west: "tex_metal" }, repeat: ["east"], orient: "Z", hide: ["down"], cast: false });
 // racks
@@ -149,14 +150,20 @@ cube("Packet", { w: 15, h: 15, d: 15, mat: "Basic", cast: false, receive: false 
 cube("LedBit", { w: 7, h: 3, d: 7, mat: "Basic", cast: false, receive: false });
 cube("Beam", { w: 240, h: 7, d: 4, mat: "Basic", cast: false, receive: false });
 
-// 2D UI: PanelSprites (9-slice)
-const panel = (name, tex, m) => { const o = newObj("PanelSpriteObject::PanelSprite", name); setProps(o, { texture: needImg(tex), leftMargin: m, rightMargin: m, topMargin: m, bottomMargin: m, width: 100, height: 60, tiled: false }); };
-panel("UiPanel", "ui_panel", 28);
-panel("UiPanelFlat", "ui_panel_flat", 14);
-panel("UiBtn", "ui_btn", 16);
-panel("UiBtnGhost", "ui_btn_ghost", 16);
-panel("UiChip", "ui_chip", 15);
-panel("UiShadow", "ui_shadow", 60);
+// 2D UI: PanelSprites (9-slice). Textures are drawn at 1.5x, so margins are 1.5x the logical corner size.
+const panel = (name, tex, m) => { const o = newObj("PanelSpriteObject::PanelSprite", name); setProps(o, { texture: needImg(tex), leftMargin: m, rightMargin: m, topMargin: m, bottomMargin: m, width: 150, height: 90, tiled: false }); };
+panel("UiPanel", "ui_panel", 42);
+panel("UiPanelFlat", "ui_panel_flat", 21);
+panel("UiBtnFill", "ui_btn_fill", 21);
+panel("UiBtnEdge", "ui_btn_edge", 21);
+panel("UiTagFill", "ui_tag_fill", 12);
+panel("UiTagEdge", "ui_tag_edge", 12);
+panel("UiPanel1x", "ui_panel_1x", 28);
+panel("UiPanelFlat1x", "ui_panel_flat_1x", 14);
+panel("UiBtnFill1x", "ui_btn_fill_1x", 14);
+panel("UiBtnEdge1x", "ui_btn_edge_1x", 14);
+panel("UiTagFill1x", "ui_tag_fill_1x", 8);
+panel("UiTagEdge1x", "ui_tag_edge_1x", 8);
 panel("UiGlow", "ui_glow", 0);
 panel("UiDot", "ui_dot", 0);
 panel("UiRing", "ui_ring", 0);
@@ -164,6 +171,8 @@ panel("UiSolid", "ui_solid", 0);
 panel("UiVignette", "ui_vignette", 0);
 panel("UiGradV", "ui_gradv", 0);
 panel("UiGradH", "ui_gradh", 0);
+panel("UiGradVd", "ui_gradvd", 0);
+panel("UiScan", "ui_scan", 0);
 panel("UiLogo", "ui_logo", 0);
 
 // 2D UI: Text objects (one per font)
@@ -176,6 +185,7 @@ text("TxtMono", "JetBrainsMono-400Regular");
 text("TxtMonoB", "JetBrainsMono-700Bold");
 text("TxtDisp", "Orbitron-900Black");
 text("TxtDispM", "Orbitron-700Bold");
+text("TxtTech", "Orbitron-700Bold");
 
 // 2D UI: icon sprite (one animation per icon)
 {
@@ -200,7 +210,7 @@ const addEffect = (layout, layerName, name, type, params, enabled = true) => {
 };
 function makeScene(name, extraLayers) {
   const layout = project.insertNewLayout(name, project.getLayoutsCount());
-  layout.setBackgroundColor(7, 11, 20);
+  layout.setBackgroundColor(4, 7, 13);
   layout.setWindowDefaultTitle("Rack & Route");
   extraLayers.forEach((ln, i) => layout.insertNewLayer(ln, i + 1));
   const base = layout.getLayer("");
@@ -209,8 +219,8 @@ function makeScene(name, extraLayers) {
   // 3D lighting + atmosphere
   if (FX.includes("hemi")) addEffect(layout, "", "Hemi", "Scene3D::HemisphereLight", { intensity: 0.62, skyColor: "176;204;255", groundColor: "34;42;78", elevation: 60, rotation: 0 });
   if (FX.includes("sun")) addEffect(layout, "", "Sun", "Scene3D::DirectionalLight", { intensity: 0.95, elevation: 52, rotation: 28, color: "255;243;226", distanceFromCamera: 2200, frustumSize: 1800 });
-  if (FX.includes("fog")) addEffect(layout, "", "Fog", "Scene3D::LinearFog", { near: 1500, far: 4200, color: "7;11;20" });
-  if (FX.includes("bloom")) addEffect(layout, "", "Bloom", "Scene3D::Bloom", { strength: 0.32, radius: 0.55, threshold: 0.9 });
+  if (FX.includes("fog")) addEffect(layout, "", "Fog", "Scene3D::LinearFog", { near: 1500, far: 4200, color: "4;7;13" });
+  if (FX.includes("bloom")) addEffect(layout, "", "Bloom", "Scene3D::Bloom", { strength: 0.5, radius: 0.6, threshold: 0.8 });
   const ev = gd.Serializer.fromJSObject([
     { type: "BuiltinCommonInstructions::Standard", conditions: [{ type: { inverted: false, value: "DepartScene" }, parameters: [""] }], actions: [{ type: { inverted: false, value: "RackRoute::InitScene" }, parameters: [""] }], events: [] },
     { type: "BuiltinCommonInstructions::Standard", conditions: [], actions: [{ type: { inverted: false, value: "RackRoute::UpdateScene" }, parameters: [""] }], events: [] },

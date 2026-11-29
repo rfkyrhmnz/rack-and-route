@@ -34,7 +34,7 @@ Tangkapan layar lain (briefing, hasil, hasil uji konektivitas, diagnosis, jeda) 
 play.bat             # Windows (butuh Python 3)
 ```
 
-Lalu buka `http://localhost:8080`. Resolusi game 1280×720 dan otomatis di-letterbox ke ukuran jendela.
+Lalu buka `http://localhost:8080`. Game dirender 1920×1080 (layar ≥ 1700 px) atau 1280×720 (layar lebih kecil), lalu otomatis di-letterbox ke ukuran jendela; bisa diubah di *Pengaturan*.
 
 **Kontrol:** klik-kanan + geser = putar kamera · roda mouse = zoom · klik-tengah / Shift+geser / WASD = geser · Q/E = putar · R = reset ·
 `1–3` pilih perangkat · `C` kabel · `X` hapus · `V` pilih · `Esc` batal/jeda · `T` uji konektivitas (Bab 3) · `1–6` alat diagnosa (Bab 4).
@@ -68,7 +68,16 @@ Pintasan developer: `http://localhost:8080/?chapter=3` langsung membuka bab 3 (m
 - **Hosting.** Engine (PIXI.js) memakai `eval`, sehingga game ini **tidak berjalan di halaman dengan CSP ketat tanpa `unsafe-eval`** (mis. beberapa embed/sandbox).
   Server statis biasa (server lokal/sekolah, atau layanan seperti GitHub Pages/Netlify yang tidak membatasi `eval`) seharusnya berfungsi — unggah isi folder `build/`.
   Yang saya uji hanya: server lokal (`play.sh`), `file://` dengan flag CORS dimatikan, dan berbagai ukuran jendela; layanan hosting pihak ketiga **belum** saya coba.
-- **Komputer lama.** *Pengaturan → Efek visual penuh* dimatikan = tanpa Bloom, bayangan, dan lampu LED (draw call turun ±1/3). Ruang 3D sudah memakai slab tekstur berulang (±570 draw call di mode penuh, ±390 di mode hemat).
+- **Komputer lama.** *Pengaturan* punya dua tuas performa: **Resolusi tajam (Full HD)** dan **Efek visual penuh** (Bloom, bayangan, LED).
+  Resolusi dipilih otomatis (Full HD 1920×1080 bila layar ≥ 1700 px, selain itu 1280×720) dan bisa diubah manual (halaman dimuat ulang).
+  Ruang 3D memakai slab tekstur berulang untuk lantai/dinding sehingga draw call tetap rendah.
+
+## Gaya visual: "HOLO HUD"
+
+Antarmuka dirancang bergaya HUD holografik: panel bersudut potong dengan braket neon, tombol flat (isi + garis tepi menyala), tag bersudut,
+tipografi teknis (Orbitron untuk judul/angka, Rajdhani/Inter/JetBrains Mono untuk isi), lantai grid yang menyala (Bloom), animasi boot-in berurutan,
+dan sapuan *scan* tipis pada panel. Seluruh tata letak ditulis dalam koordinat logis 1280×720 dan dikalikan `RR.S` (1,5 atau 1) oleh toolkit UI
+(`lib/rr_ui.js`), sehingga teks & garis tajam di Full HD tanpa mengubah kode tata letak.
 
 ## Arsitektur (hybrid visual + JavaScript)
 

@@ -2,9 +2,9 @@
 // Each generator is `D.name(ctx, w, h, args)`; helpers are plain functions. Colours are shared with lib/rr_core.js (palette).
 
 const PAL = {
-  bg0: '#070B14', bg1: '#0B1220', panel: '#101B31', panel2: '#16233D', line: '#22314F',
-  accent: '#38BDF8', accent2: '#2DD4BF', good: '#34D399', warn: '#FBBF24', bad: '#F87171', info: '#60A5FA',
-  violet: '#A78BFA', pink: '#F472B6', text: '#E6EDF7', muted: '#93A4BF', dim: '#5B6B86',
+  bg0: '#04070D', bg1: '#08111F', panel: '#0B1A2E', panel2: '#10253F', line: '#17314F',
+  accent: '#19E3FF', accent2: '#7C5CFF', good: '#3DFFB8', warn: '#FFC247', bad: '#FF4D6D', info: '#5AA9FF',
+  violet: '#A78BFA', pink: '#FF5CCB', text: '#E8F4FF', muted: '#8AA3BF', dim: '#4F657F',
 };
 const THEME = { router: '#3B82F6', switch: '#14B8A6', hub: '#F59E0B', pc: '#94A3B8', isp: '#A78BFA', server: '#64748B' };
 
@@ -24,46 +24,77 @@ function rj45(ctx, x, y, w, h, active) {
   ctx.fillStyle = '#0d1424'; ctx.fillRect(x + w * 0.3, y + 1.5, w * 0.4, 3);
 }
 
-// ---------------------------------------------------------------- UI textures ----
+// ---------------------------------------------------------------- UI textures (HOLO style, drawn at 1.5x) ----
 const D = {};
-D.panel = (ctx, w, h, a = {}) => {
-  const r = a.r || 18, m = 3;
-  ctx.save(); rr(ctx, m, m, w - 2 * m, h - 2 * m, r); ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, 'rgba(24,38,66,0.95)'], [1, 'rgba(10,17,33,0.96)']]); ctx.fill(); ctx.clip();
-  ctx.fillStyle = rg(ctx, w * 0.1, 0, 0, w * 0.8, [[0, 'rgba(56,189,248,0.13)'], [1, 'rgba(56,189,248,0)']]); ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(0, m, w, 22); ctx.restore();
-  rr(ctx, m, m, w - 2 * m, h - 2 * m, r); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(130,180,255,0.30)'; ctx.stroke();
-  rr(ctx, m + 1.5, m + 1.5, w - 2 * m - 3, h - 2 * m - 3, r - 1.5); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.stroke();
+/** Closed path with independently cut corners: cTL, cTR, cBR, cBL (0 = square). */
+function cut(ctx, x, y, w, h, tl, tr, br, bl) {
+  ctx.beginPath(); ctx.moveTo(x + tl, y); ctx.lineTo(x + w - tr, y); ctx.lineTo(x + w, y + tr); ctx.lineTo(x + w, y + h - br);
+  ctx.lineTo(x + w - br, y + h); ctx.lineTo(x + bl, y + h); ctx.lineTo(x, y + h - bl); ctx.lineTo(x, y + tl); ctx.closePath();
+}
+/** Stroke only the diagonal cuts (brighter than the straight edges). */
+function diagonals(ctx, x, y, w, h, tl, tr, br, bl) {
+  ctx.beginPath();
+  if (tl) { ctx.moveTo(x, y + tl); ctx.lineTo(x + tl, y); }
+  if (tr) { ctx.moveTo(x + w - tr, y); ctx.lineTo(x + w, y + tr); }
+  if (br) { ctx.moveTo(x + w, y + h - br); ctx.lineTo(x + w - br, y + h); }
+  if (bl) { ctx.moveTo(x + bl, y + h); ctx.lineTo(x, y + h - bl); }
+  ctx.stroke();
+}
+D.panel = (ctx, w, h) => {
+  const m = 7, c = 24, t = 6;
+  cut(ctx, m, m, w - 2 * m, h - 2 * m, c, t, c, t);
+  ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, 'rgba(8,24,43,0.84)'], [1, 'rgba(3,10,20,0.92)']]); ctx.fill();
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = rg(ctx, w * 0.1, 0, 0, w * 0.95, [[0, 'rgba(25,227,255,0.11)'], [1, 'rgba(25,227,255,0)']]); ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(120,225,255,0.035)'; for (let y = m; y < h - m; y += 6) ctx.fillRect(0, y, w, 1.5);
+  ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(25,227,255,0.6)'; ctx.shadowBlur = 9;
+  cut(ctx, m, m, w - 2 * m, h - 2 * m, c, t, c, t); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(25,227,255,0.42)'; ctx.stroke();
+  ctx.lineWidth = 3.2; ctx.strokeStyle = '#19E3FF'; diagonals(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0);
+  ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(m + c, m); ctx.lineTo(m + c + 13, m); ctx.moveTo(m, m + c); ctx.lineTo(m, m + c + 13);
+  ctx.moveTo(w - m - c, h - m); ctx.lineTo(w - m - c - 13, h - m); ctx.moveTo(w - m, h - m - c); ctx.lineTo(w - m, h - m - c - 13); ctx.stroke();
+  ctx.restore();
 };
-D.panelFlat = (ctx, w, h, a = {}) => {
-  const r = a.r || 12, m = 2;
-  rr(ctx, m, m, w - 2 * m, h - 2 * m, r); ctx.fillStyle = a.fill || 'rgba(6,11,22,0.78)'; ctx.fill();
-  ctx.lineWidth = 1.2; ctx.strokeStyle = a.stroke || 'rgba(120,160,220,0.18)'; ctx.stroke();
+D.panelFlat = (ctx, w, h) => {
+  const m = 3, c = 11;
+  cut(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0); ctx.fillStyle = 'rgba(3,10,20,0.78)'; ctx.fill();
+  ctx.lineWidth = 1.8; ctx.strokeStyle = 'rgba(120,215,255,0.26)'; ctx.stroke();
+  ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(25,227,255,0.8)'; diagonals(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0);
 };
-D.btn = (ctx, w, h) => {
-  const m = 2, r = 14;
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
-  rr(ctx, m, m, w - 2 * m, h - 2 * m - 2, r); ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, '#ffffff'], [0.55, '#e8eef8'], [1, '#c4cfe0']]); ctx.fill(); ctx.restore();
-  rr(ctx, m + 1, m + 1, w - 2 * m - 2, (h - 2 * m) / 2, r - 2); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
+D.btnFill = (ctx, w, h) => { const m = 3, c = 13; cut(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0); ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, '#ffffff'], [1, '#dbe9f4']]); ctx.fill(); };
+D.btnEdge = (ctx, w, h) => {
+  const m = 4, c = 13; ctx.save(); ctx.shadowColor = 'rgba(255,255,255,0.75)'; ctx.shadowBlur = 7;
+  cut(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0); ctx.lineWidth = 2.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.lineWidth = 3.4; diagonals(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0); ctx.restore();
 };
-D.btnGhost = (ctx, w, h) => { const m = 2; rr(ctx, m, m, w - 2 * m, h - 2 * m, 14); ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke(); };
-D.chip = (ctx, w, h) => { rr(ctx, 1, 1, w - 2, h - 2, (h - 2) / 2); ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, '#ffffff'], [1, '#d5deec']]); ctx.fill(); };
-D.shadow = (ctx, w, h) => { ctx.filter = 'blur(14px)'; rr(ctx, 40, 44, w - 80, h - 80, 22); ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fill(); ctx.filter = 'none'; };
+D.tagFill = (ctx, w, h) => { const m = 2, c = 9; cut(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0); ctx.fillStyle = '#fff'; ctx.fill(); };
+D.tagEdge = (ctx, w, h) => { const m = 3, c = 9; ctx.save(); ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.shadowBlur = 5; cut(ctx, m, m, w - 2 * m, h - 2 * m, c, 0, c, 0); ctx.lineWidth = 1.8; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore(); };
 D.glow = (ctx, w, h) => { ctx.fillStyle = rg(ctx, w / 2, h / 2, 0, w / 2, [[0, 'rgba(255,255,255,1)'], [0.35, 'rgba(255,255,255,0.35)'], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(0, 0, w, h); };
 D.dot = (ctx, w, h) => { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(w / 2, h / 2, w / 2 - 1, 0, 7); ctx.fill(); };
-D.ring = (ctx, w, h) => { ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(w / 2, h / 2, w / 2 - 4, 0, 7); ctx.stroke(); };
+D.ring = (ctx, w, h) => { ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(w / 2, h / 2, w / 2 - 5, 0, 7); ctx.stroke(); };
 D.solid = (ctx, w, h) => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); };
-D.vignette = (ctx, w, h) => { ctx.fillStyle = rg(ctx, w / 2, h / 2, h * 0.38, h * 1.05, [[0, 'rgba(3,6,12,0)'], [1, 'rgba(3,6,12,0.82)']]); ctx.fillRect(0, 0, w, h); };
+D.vignette = (ctx, w, h) => { ctx.fillStyle = rg(ctx, w / 2, h / 2, h * 0.34, h * 1.0, [[0, 'rgba(2,5,10,0)'], [1, 'rgba(2,5,10,0.86)']]); ctx.fillRect(0, 0, w, h); };
 D.gradV = (ctx, w, h) => { ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,1)']]); ctx.fillRect(0, 0, w, h); };
+D.gradVd = (ctx, w, h) => { ctx.fillStyle = lg(ctx, 0, 0, 0, h, [[0, 'rgba(255,255,255,1)'], [0.6, 'rgba(255,255,255,0.55)'], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(0, 0, w, h); };
 D.gradH = (ctx, w, h) => { ctx.fillStyle = lg(ctx, 0, 0, w, 0, [[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(255,255,255,0.7)'], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(0, 0, w, h); };
-D.logo = (ctx, w, h) => { // stylised "R&R" mark: rack + route
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  rr(ctx, 8, 8, w - 16, h - 16, 22); ctx.fillStyle = lg(ctx, 0, 0, w, h, [[0, '#0EA5E9'], [1, '#6366F1']]); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = w * 0.06;
-  const u = w / 64; // 64-unit design grid
-  ctx.beginPath(); ctx.moveTo(18 * u, 22 * u); ctx.lineTo(46 * u, 22 * u); ctx.moveTo(18 * u, 32 * u); ctx.lineTo(46 * u, 32 * u); ctx.moveTo(18 * u, 42 * u); ctx.lineTo(34 * u, 42 * u); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(40 * u, 42 * u); ctx.lineTo(48 * u, 42 * u); ctx.lineTo(44 * u, 38 * u); ctx.moveTo(48 * u, 42 * u); ctx.lineTo(44 * u, 46 * u); ctx.stroke();
-  [[18, 22], [18, 32], [18, 42]].forEach(([x, y]) => { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc((x - 6) * u, y * u, 1.8 * u, 0, 7); ctx.fill(); });
+D.scan = (ctx, w, h) => { // horizontal sweep line: bright core, soft halo, faded ends
+  const g1 = lg(ctx, 0, 0, 0, h, [[0, 'rgba(255,255,255,0)'], [0.5, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']]); ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = lg(ctx, 0, 0, w, 0, [[0, 'rgba(0,0,0,0)'], [0.18, 'rgba(0,0,0,1)'], [0.82, 'rgba(0,0,0,1)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'source-over';
 };
+D.logo = (ctx, w, h) => { // mark: chamfered tile + rack bars + route arrow
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  cut(ctx, 6, 6, w - 12, h - 12, 26, 0, 26, 0); ctx.fillStyle = lg(ctx, 0, 0, w, h, [[0, '#19E3FF'], [1, '#7C5CFF']]); ctx.fill();
+  ctx.strokeStyle = 'rgba(3,10,22,0.92)'; ctx.lineWidth = w * 0.065; const u = w / 64;
+  ctx.beginPath(); ctx.moveTo(18 * u, 22 * u); ctx.lineTo(46 * u, 22 * u); ctx.moveTo(18 * u, 32 * u); ctx.lineTo(46 * u, 32 * u); ctx.moveTo(18 * u, 42 * u); ctx.lineTo(34 * u, 42 * u); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(40 * u, 42 * u); ctx.lineTo(49 * u, 42 * u); ctx.lineTo(45 * u, 38 * u); ctx.moveTo(49 * u, 42 * u); ctx.lineTo(45 * u, 46 * u); ctx.stroke();
+};
+
+/** Draw a generator at 1.5x and downscale into the target canvas (used for the 1x texture variants). */
+async function __draw(fn, ctx, w, h, args) {
+  if (!args || !args.__down) return D[fn](ctx, w, h, args);
+  const k = args.__down, big = document.createElement('canvas'); big.width = Math.round(w * k); big.height = Math.round(h * k);
+  D[fn](big.getContext('2d'), big.width, big.height, args); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(big, 0, 0, w, h);
+}
 
 // ---------------------------------------------------------------- icons (white strokes, 24-unit grid) ----
 const ICONS = {
@@ -133,6 +164,14 @@ D.floor = (ctx, w, h) => {
   const R = rng(11); ctx.fillStyle = 'rgba(0,0,0,0.38)';
   const n = 8, g = (w - 36) / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { ctx.beginPath(); ctx.arc(18 + g / 2 + i * g, 18 + g / 2 + j * g, 3.2, 0, 7); ctx.fill(); }
   ctx.strokeStyle = hex(PAL.accent, 0.45); ctx.lineWidth = 3; [[0, 0, 1, 1], [w, 0, -1, 1], [0, h, 1, -1], [w, h, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x + sx * 4, y + sy * 24); ctx.lineTo(x + sx * 4, y + sy * 4); ctx.lineTo(x + sx * 24, y + sy * 4); ctx.stroke(); });
+};
+D.floorGlow = (ctx, w, h) => { // 3x3 cells of glowing grid lines (transparent background), repeated over the floor
+  const cell = w / 3; ctx.clearRect(0, 0, w, h);
+  ctx.save(); ctx.shadowColor = '#19E3FF'; ctx.shadowBlur = 6;
+  for (let i = 0; i < 3; i++) { const major = i === 0; ctx.strokeStyle = major ? 'rgba(80,235,255,0.46)' : 'rgba(25,227,255,0.20)'; ctx.lineWidth = major ? 4 : 3;
+    ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(w, i * cell); ctx.stroke(); }
+  ctx.restore();
+  ctx.fillStyle = 'rgba(190,250,255,0.85)'; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { ctx.fillRect(i * cell - 5, j * cell - 1.5, 10, 3); ctx.fillRect(i * cell - 1.5, j * cell - 5, 3, 10); }
 };
 D.floorAlt = (ctx, w, h) => { D.floor(ctx, w, h); ctx.fillStyle = 'rgba(56,189,248,0.05)'; ctx.fillRect(0, 0, w, h); };
 // 2x2 checker atlas: one repeated floor texture replaces dozens of tile objects (1 texel = 1 world unit, cell = 120 units)

@@ -3,12 +3,13 @@ const { chromium } = require('../lib/pw.cjs');
 const http = require('http'), fs = require('fs'), path = require('path');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.webmanifest': 'application/json' };
 
-async function launch(dir, { shots = require('path').join(require('os').tmpdir(), 'rr-qa'), viewport = { width: 1280, height: 720 }, query = '' } = {}) {
+async function launch(dir, { shots = require('path').join(require('os').tmpdir(), 'rr-qa'), viewport = { width: 1280, height: 720 }, query = '', dpr = 1, lowfx = false } = {}) {
   fs.mkdirSync(shots, { recursive: true });
   const srv = http.createServer((req, res) => { let p = path.join(dir, decodeURIComponent(req.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
   await new Promise((r) => srv.listen(0, r));
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport });
+  const page = await browser.newPage({ viewport, deviceScaleFactor: dpr });
+  if (lowfx) await page.addInitScript(() => { try { localStorage.setItem('rackroute.v1', JSON.stringify({ v: 1, unlocked: 4, chapters: {}, settings: { quality: 'low', sound: false, volume: 0.6 }, tutorialSeen: true })); } catch (e) {} });
   const errors = [];
   page.on('pageerror', (e) => { if (!/Invalid or unexpected token/.test(e.message)) errors.push('[pageerror] ' + e.message); });
   page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/ERR_TUNNEL|Failed to load resource/.test(t)) errors.push('[console.error] ' + t.slice(0, 400)); });
@@ -17,7 +18,7 @@ async function launch(dir, { shots = require('path').join(require('os').tmpdir()
   await page.evaluate(() => {
     window.__qa = {
       // screen position of the button / interactive whose label contains `label` (topmost first)
-      btn(label) { const L = RR.ui.interactives; for (let i = L.length - 1; i >= 0; i--) { const w = L[i]; if (w.dead || !w.visible || w.alpha < 0.5) continue; const t = w.lb && w.lb.t && w.lb.t.getString(); if (t && t.indexOf(label) >= 0) return { x: w.x + w.w / 2, y: w.y + w.h / 2, enabled: w.enabled }; } return null; },
+      btn(label) { const L = RR.ui.interactives; for (let i = L.length - 1; i >= 0; i--) { const w = L[i]; if (w.dead || !w.visible || w.alpha < 0.5) continue; const t = w.lb && (w.lb.raw || (w.lb.t && w.lb.t.getString())); if (t && t.indexOf(label) >= 0) return { x: w.x + w.w / 2, y: w.y + w.h / 2, enabled: w.enabled }; } return null; },
       tool(id) { const b = RR.game.st.ui.tools[id]; return b ? { x: b.x + b.w / 2, y: b.y + b.h / 2 } : null; },
       dev(name, zk) { const d = RR.world.devices.find((q) => q.name === name); if (!d) return null; return RR.world.project(d.x, d.y, d.top * (zk == null ? 0.6 : zk)); },
       cell(c, r) { return RR.world.project(RR.world.cellX(c), RR.world.cellY(r), 0); },
@@ -29,7 +30,7 @@ async function launch(dir, { shots = require('path').join(require('os').tmpdir()
       modeBtn(m) { const b = RR.game.st.ui.cfg.modeBtns[m]; return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; },
       toggle(i) { const t = RR.game.st.ui.cfg.toggles[i]; return { x: t.x + t.w / 2, y: t.y + t.h / 2 }; },
       diagTool(id) { const b = RR.game.st.ui.dtools[id]; return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; },
-      topModal() { const m = RR.ui.topScope(); return m ? { title: m.card && m.card.title && m.card.title.t.getString() } : null; },
+      topModal() { const m = RR.ui.topScope(); return m ? { title: m.card && m.card.title && m.card.title.raw } : null; },
     };
   });
   const api = {
