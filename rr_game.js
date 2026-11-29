@@ -20,6 +20,7 @@
       if (!st.mode) throw new Error('mode not registered: ' + ch.mode);
       st.mode.init(st);
       G.refreshChips(st);
+      bootIn(st);
       G.showBriefing(st);
       RR.tel.log('chapter_init', { id: ch.id });
     },
@@ -41,37 +42,50 @@
     },
   };
 
+  /** HUD boot sequence: panels slide in one after another while a scan line wipes the screen. */
+  function bootIn(st) {
+    const A = (grp, dir, delay, dist) => { if (grp && grp.appear) grp.appear(dir, delay, dist || 44, 460); };
+    const ui = st.ui;
+    A(ui.top, 'down', 0, 30); A(ui.cam, 'down', 160, 24);
+    A(ui.contract && ui.contract.card, 'left', 120, 54); A(ui.log && ui.log.card, 'left', 260, 54);
+    A(ui.insp && ui.insp.card, 'right', 160, 54); A(ui.cfg && ui.cfg.card, 'right', 160, 54); A(ui.ticket && ui.ticket.card, 'right', 160, 54); A(ui.term && ui.term.card, 'right', 280, 54);
+    A(ui.toolbar, 'up', 300, 44); A(ui.testbar, 'up', 300, 44); A(ui.diagbar, 'up', 300, 44); A(ui.planner && ui.planner.card, 'up', 220, 44);
+    U.intro();
+  }
+
   // ------------------------------------------------------------------ helpers ----
   G.log = function (st, text, tone) {
     const L = st.ui.log; if (!L) return;
     st.logLines.push({ text, tone: tone || 'info' }); if (st.logLines.length > L.rows.length) st.logLines.shift();
     const col = { info: pal.muted, ok: pal.good, bad: pal.bad, warn: pal.warn, hi: pal.accent };
-    L.rows.forEach((r, i) => { const line = st.logLines[i - (L.rows.length - st.logLines.length)]; if (line) { r.set(line.text.length > 38 ? line.text.slice(0, 37) + '…' : line.text); r.color(col[line.tone]); } else r.set(''); });
+    L.rows.forEach((r, i) => { const line = st.logLines[i - (L.rows.length - st.logLines.length)]; if (line) { r.set(line.text.length > 31 ? line.text.slice(0, 30) + '…' : line.text); r.color(col[line.tone]); } else r.set(''); });
   };
   G.refreshChips = function (st) {
     const c = st.ui.chips; if (!c) return;
-    if (c.err) c.err.set(`Salah: ${st.errors}`, st.errors ? '#4A1F26' : '#1B2944', st.errors ? pal.bad : pal.muted);
-    if (c.hint) c.hint.set(`Petunjuk: ${st.hints}`, '#1B2944', pal.muted);
-    if (c.money) c.money.set(u.money(G.budgetLeft ? G.budgetLeft(st) : 0), '#2A2412', pal.warn);
+    if (c.err) c.err.set(`Salah: ${st.errors}`, st.errors ? pal.fillBad : pal.fillDark, st.errors ? pal.bad : pal.muted);
+    if (c.hint) c.hint.set(`Petunjuk: ${st.hints}`, pal.fillDark, pal.muted);
+    if (c.money) c.money.set(u.money(G.budgetLeft ? G.budgetLeft(st) : 0), pal.fillWarn, pal.warn);
   };
   G.addError = function (st, why) { st.errors++; G.refreshChips(st); RR.tel.log('error', { why }); };
 
-  // ------------------------------------------------------------------ top bar ----
+  // ------------------------------------------------------------------ top bar (thin HUD strip) ----
   function buildTopBar(st) {
     const ch = st.ch, root = new U.Group('HUD'); U.track(root);
-    root.add(U.panel({ x: 14, y: 10, w: 1252, h: 50, layer: 'HUD' }));
-    root.add(U.button({ x: 22, y: 16, w: 38, h: 38, icon: 'home', kind: 'subtle', tip: 'Jeda / menu (Esc)', onClick: () => G.pause(st) }));
-    root.add(U.chip({ x: 70, y: 23, text: 'BAB ' + ch.num, color: ch.color, h: 24, size: 14, font: 'monoB' }));
-    root.add(U.text({ x: 160, y: 17, text: `${ch.title} · ${ch.name}`, size: 26, font: 'head', color: pal.text, layer: 'HUD' }));
-    const tw = root.kids[root.kids.length - 1].w;
-    root.add(U.text({ x: 160 + tw + 18, y: 27, text: ch.topic, size: 15, font: 'bodyB', color: pal.muted, layer: 'HUD' }));
+    root.add(U.rect({ kind: 'gradvd', x: 0, y: 0, w: RR.W, h: 78, color: '#02060C', opacity: 235, layer: 'HUD' }));
+    root.add(U.rect({ kind: 'solid', x: 14, y: 60, w: RR.W - 28, h: 1, color: pal.accent, opacity: 60, layer: 'HUD' }));
+    root.add(U.rect({ kind: 'solid', x: 14, y: 59, w: 120, h: 3, color: pal.accent, opacity: 255, layer: 'HUD' }));
+    root.add(U.rect({ kind: 'solid', x: RR.W - 134, y: 59, w: 120, h: 3, color: pal.accent, opacity: 255, layer: 'HUD' }));
+    const blk = new U.Group('HUD'); blk.x = 0; blk.y = 0; blk.w = RR.W; blk.h = 64; U.blockers.push(blk); root.add(blk);
+    root.add(U.button({ x: 18, y: 12, w: 40, h: 38, icon: 'home', kind: 'subtle', tip: 'Jeda / menu (Esc)', onClick: () => G.pause(st) }));
+    root.add(U.chip({ x: 70, y: 20, text: 'BAB ' + ch.num, color: ch.color, h: 26, size: 14, font: 'monoB' }));
+    const tt = root.add(U.text({ x: 168, y: 20, text: ch.title.toUpperCase(), size: 20, font: 'tech', color: pal.text, layer: 'HUD' }));
+    root.add(U.text({ x: 168 + tt.w + 16, y: 24, text: '// ' + ch.name + '  ·  ' + ch.topic, size: 15, font: 'bodyB', color: pal.muted, layer: 'HUD' }));
     st.ui.chips = {};
-    let x = 1218 - 8;
-    root.add(U.button({ x: 1220, y: 16, w: 38, h: 38, icon: 'pause', kind: 'subtle', tip: 'Jeda (Esc)', onClick: () => G.pause(st) }));
-    x = 1210;
-    st.ui.chips.hint = root.add(U.chip({ x: x - 118, y: 23, text: 'Petunjuk: 0', color: '#1B2944', fg: pal.muted, h: 24, size: 13, minW: 118, icon: 'info' })); x -= 128;
-    st.ui.chips.err = root.add(U.chip({ x: x - 100, y: 23, text: 'Salah: 0', color: '#1B2944', fg: pal.muted, h: 24, size: 13, minW: 100, icon: 'warn' })); x -= 110;
-    if (ch.budget > 0) { st.ui.chips.money = root.add(U.chip({ x: x - 128, y: 23, text: u.money(ch.budget), color: '#2A2412', fg: pal.warn, h: 24, size: 14, minW: 128, icon: 'coin', font: 'monoB' })); }
+    root.add(U.button({ x: 1222, y: 12, w: 40, h: 38, icon: 'pause', kind: 'subtle', tip: 'Jeda (Esc)', onClick: () => G.pause(st) }));
+    let x = 1210;
+    st.ui.chips.hint = root.add(U.chip({ x: x - 128, y: 20, text: 'PETUNJUK 0', color: pal.fillDark, fg: pal.muted, h: 26, size: 13, minW: 128, icon: 'info', font: 'monoB' })); x -= 138;
+    st.ui.chips.err = root.add(U.chip({ x: x - 112, y: 20, text: 'SALAH 0', color: pal.fillDark, fg: pal.muted, h: 26, size: 13, minW: 112, icon: 'warn', font: 'monoB' })); x -= 122;
+    if (ch.budget > 0) st.ui.chips.money = root.add(U.chip({ x: x - 140, y: 20, text: u.money(ch.budget), color: pal.fillWarn, fg: pal.warn, h: 26, size: 15, minW: 140, icon: 'coin', font: 'monoB' }));
     st.ui.top = root;
   }
 
@@ -90,26 +104,30 @@
 
   // ------------------------------------------------------------------ contract panel ----
   function buildContract(st) {
-    const ch = st.ch, x = 14, y = 72, w = 270;
+    const ch = st.ch, x = 14, y = 74, w = 270;
     const card = U.card({ x, y, w, h: 100, title: 'Kontrak', icon: 'flag', layer: 'HUD' }); U.track(card);
-    const rows = {}; let cy = card.bodyY - 4;
-    const cl = card.add(U.text({ x: x + 18, y: cy, text: `${ch.client.name} · ${ch.client.owner}`, size: 13, font: 'bodyB', color: pal.accent, w: w - 32, layer: 'HUD' })); cy += cl.h + 10;
+    const rows = {}; let cy = card.bodyY - 6;
+    const cl = card.add(U.text({ x: x + 20, y: cy, text: `${ch.client.name} · ${ch.client.owner}`, size: 13, font: 'bodyB', color: pal.accent, w: w - 36, layer: 'HUD' })); cy += cl.h + 8;
+    // segmented progress (one segment per objective)
+    const n = ch.objectives.length, gap = 4, sw = (w - 40 - gap * (n - 1)) / n, segs = [];
+    ch.objectives.forEach((o, i) => segs.push(card.add(U.rect({ kind: 'solid', x: x + 20 + i * (sw + gap), y: cy, w: sw, h: 4, color: o.req ? '#1B3550' : '#3A3216', layer: 'HUD' })))); cy += 16;
     ch.objectives.forEach((o) => {
-      const ic = card.add(U.icon({ name: o.req ? 'minus' : 'star', x: x + 16, y: cy + 1, size: 22, color: o.req ? pal.dim : '#8A6D1F', layer: 'HUD' }));
-      const lb = card.add(U.text({ x: x + 46, y: cy, text: o.label, size: 14, font: 'bodyB', color: pal.text, w: w - 60, layer: 'HUD' }));
-      const det = card.add(U.text({ x: x + 46, y: cy + lb.h + 1, text: '', size: 12, font: 'body', color: pal.muted, layer: 'HUD' }));
+      const ic = card.add(U.icon({ name: o.req ? 'minus' : 'star', x: x + 18, y: cy + 1, size: 22, color: o.req ? pal.dim : '#8F6F1D', layer: 'HUD' }));
+      const lb = card.add(U.text({ x: x + 48, y: cy, text: o.label, size: 14, font: 'bodyB', color: pal.text, w: w - 64, layer: 'HUD' }));
+      const det = card.add(U.text({ x: x + 48, y: cy + lb.h + 1, text: '', size: 12, font: 'body', color: pal.muted, layer: 'HUD' }));
       const rh = lb.h + 16 + 10;
-      const hit = card.add(U.hit({ x: x + 10, y: cy - 4, w: w - 20, h: rh, tip: () => (o.req ? '' : '★ BONUS — ') + o.tip + (st.objDetail[o.id] ? '\n→ ' + st.objDetail[o.id] : ''), layer: 'HUD' }));
-      rows[o.id] = { ic, lb, det, y: cy, o };
+      card.add(U.hit({ x: x + 10, y: cy - 4, w: w - 20, h: rh, tip: () => (o.req ? '' : '★ BONUS — ') + o.tip + (st.objDetail[o.id] ? '\n→ ' + st.objDetail[o.id] : ''), layer: 'HUD' }));
+      rows[o.id] = { ic, lb, det, y: cy, o, seg: segs[ch.objectives.indexOf(o)] };
       cy += rh;
     });
     cy += 4;
-    const fin = card.add(U.button({ x: x + 16, y: cy, w: w - 32, h: 44, label: 'Selesaikan Kontrak', icon: 'check', kind: 'good', size: 19, disabled: true, tip: 'Penuhi semua syarat wajib terlebih dahulu', onClick: () => G.finish(st) })); cy += 52;
-    card.add(U.button({ x: x + 16, y: cy, w: (w - 40) / 2, h: 34, label: 'Petunjuk', icon: 'info', kind: 'secondary', size: 15, tip: 'Dapatkan petunjuk (mengurangi skor)', onClick: () => G.hint(st) }));
-    card.add(U.button({ x: x + 24 + (w - 40) / 2, y: cy, w: (w - 40) / 2, h: 34, label: 'Misi', icon: 'book', kind: 'secondary', size: 15, tip: 'Lihat ulang briefing misi', onClick: () => G.showBriefing(st, true) })); cy += 34 + 16;
+    const fin = card.add(U.button({ x: x + 18, y: cy, w: w - 36, h: 44, label: 'Selesaikan Kontrak', icon: 'check', kind: 'good', size: 18, disabled: true, tip: 'Penuhi semua syarat wajib terlebih dahulu', onClick: () => G.finish(st) })); cy += 52;
+    card.add(U.button({ x: x + 18, y: cy, w: (w - 44) / 2, h: 34, label: 'Petunjuk', icon: 'info', kind: 'secondary', size: 15, tip: 'Dapatkan petunjuk (mengurangi skor)', onClick: () => G.hint(st) }));
+    card.add(U.button({ x: x + 26 + (w - 44) / 2, y: cy, w: (w - 44) / 2, h: 34, label: 'Misi', icon: 'book', kind: 'secondary', size: 15, tip: 'Lihat ulang briefing misi', onClick: () => G.showBriefing(st, true) })); cy += 34 + 18;
     card.resize(w, cy - y);
     st.ui.contract = { card, rows, fin };
   }
+
   /** res: {id:bool}, detail:{id:string} */
   G.setObjectives = function (st, res, detail) {
     const C = st.ui.contract; if (!C) return;
@@ -120,8 +138,8 @@
       if (r.o.req && !ok) reqOk = false;
       const was = r.state; r.state = ok ? 'ok' : 'no';
       if (was !== r.state) {
-        r.ic.set(ok ? 'check' : (r.o.req ? 'minus' : 'star')); r.ic.color(ok ? pal.good : (r.o.req ? pal.dim : '#8A6D1F')); r.lb.color(ok ? pal.text : pal.muted);
-        if (was && ok) { RR.audio.play('ok'); RR.tw.run({ dur: 400, ease: 'outBack', update: (k) => { r.ic.s.setWidth(22 * (0.5 + 0.5 * k + (1 - k) * 0.4)); r.ic.s.setHeight(22 * (0.5 + 0.5 * k + (1 - k) * 0.4)); } }); }
+        r.ic.set(ok ? 'check' : (r.o.req ? 'minus' : 'star')); r.ic.color(ok ? pal.good : (r.o.req ? pal.dim : '#8F6F1D')); r.lb.color(ok ? pal.text : pal.muted); r.seg.setColor(ok ? (r.o.req ? pal.good : pal.warn) : (r.o.req ? '#1B3550' : '#3A3216'));
+        if (was && ok) { RR.audio.play('ok'); RR.tw.run({ dur: 400, ease: 'outBack', update: (k) => { r.ic.resize(22 * (0.5 + 0.5 * k + (1 - k) * 0.4)); } }); }
       }
       const d = detail && detail[id]; if (d !== undefined) { r.det.set(d); r.det.color(ok ? pal.good : (/belum|kurang|salah|rendah|masih|bukan|tidak/i.test(d) ? pal.warn : pal.muted)); }
     }
@@ -133,10 +151,10 @@
 
   // ------------------------------------------------------------------ activity log ----
   function buildLog(st) {
-    const x = 14, y = 566, w = 270, h = 92;
+    const x = 14, y = 584, w = 270, h = 88;
     const card = U.panel({ x, y, w, h, flat: false, layer: 'HUD' }); U.track(card);
-    card.add(U.text({ x: x + 14, y: y + 8, text: 'AKTIVITAS', size: 11, font: 'monoB', color: pal.dim, layer: 'HUD' }));
-    const rows = []; for (let i = 0; i < 4; i++) rows.push(card.add(U.text({ x: x + 14, y: y + 24 + i * 16, text: '', size: 12, font: 'mono', color: pal.muted, layer: 'HUD' })));
+    card.add(U.text({ x: x + 20, y: y + 8, text: 'AKTIVITAS', size: 11, font: 'monoB', color: pal.dim, layer: 'HUD' }));
+    const rows = []; for (let i = 0; i < 4; i++) rows.push(card.add(U.text({ x: x + 20, y: y + 23 + i * 14.5, text: '', size: 12, font: 'mono', color: pal.muted, layer: 'HUD' })));
     st.ui.log = { card, rows };
   }
 
@@ -182,7 +200,7 @@
     ch.goals.forEach((t) => { m.add(U.icon({ name: 'check', x: X, y: gy + 1, size: 18, color: pal.good, layer: 'Modal', z: 102 })); const tt = m.add(U.text({ x: X + 28, y: gy, text: t, size: 14, font: 'body', color: pal.muted, w: 410, layer: 'Modal', z: 102 })); gy += tt.h + 6; });
     // right: objectives
     const RX = m.x0 + 520;
-    m.add(U.rect({ kind: 'solid', x: RX - 22, y: Y, w: 1, h: m.mh - 150, color: '#7FA6E8', opacity: 40, layer: 'Modal', z: 102 }));
+    m.add(U.rect({ kind: 'solid', x: RX - 22, y: Y, w: 1, h: m.mh - 150, color: pal.accent, opacity: 40, layer: 'Modal', z: 102 }));
     m.add(U.text({ x: RX, y: Y, text: 'Syarat kontrak', size: 20, font: 'head', color: pal.text, layer: 'Modal', z: 102 }));
     let oy = Y + 34;
     ch.objectives.forEach((o) => {
@@ -191,7 +209,7 @@
       const t = m.add(U.text({ x: RX + 30, y: oy + l.h + 1, text: (o.req ? 'WAJIB · ' : 'BONUS · ') + o.tip, size: 12, font: 'body', color: pal.muted, w: 360, layer: 'Modal', z: 102 }));
       oy += l.h + t.h + 14;
     });
-    if (ch.budget > 0) { m.add(U.chip({ x: RX, y: oy + 4, text: 'Anggaran ' + u.money(ch.budget), color: '#2A2412', fg: pal.warn, h: 28, size: 14, icon: 'coin', font: 'monoB', layer: 'Modal', z: 102 })); }
+    if (ch.budget > 0) { m.add(U.chip({ x: RX, y: oy + 4, text: 'Anggaran ' + u.money(ch.budget), color: pal.fillWarn, fg: pal.warn, h: 28, size: 14, icon: 'coin', font: 'monoB', layer: 'Modal', z: 102 })); }
     m.add(U.button({ x: m.x0 + m.mw - 230, y: m.y0 + m.mh - 64, w: 200, h: 46, label: reopen ? 'Tutup' : 'MULAI', icon: 'play', kind: 'primary', size: 21, layer: 'Modal', z: 102, onClick: () => m.close() }));
   };
   G.start = function (st) { if (st.phase !== 'brief') return; st.phase = 'play'; st.t0 = Date.now(); RR.tel.log('chapter_play', { id: st.ch.id }); if (st.mode.onStart) st.mode.onStart(st); };
@@ -220,7 +238,7 @@
         const b = m.add(U.button({ x: X, y: oy, w: 756, h: 50, label: String.fromCharCode(65 + k) + '.  ' + o, kind: 'secondary', align: 'l', size: 17, layer: 'Modal', z: 102, onClick: () => {
           if (answered) return; answered = true; st.quizTotal++;
           const ok = k === q.ans; if (ok) st.quizCorrect++;
-          btns.forEach((bb, kk) => { bb.st = Object.assign({}, bb.st, kk === q.ans ? { bg: '#1F7A59', fg: '#FFFFFF', hover: '#25936B' } : kk === k ? { bg: '#8A2F3A', fg: '#FFFFFF', hover: '#A33A47' } : { bg: '#18243F', fg: pal.dim, hover: '#18243F' }); });
+          btns.forEach((bb, kk) => { bb.st = Object.assign({}, bb.st, kk === q.ans ? { bg: '#1F7A59', fg: '#FFFFFF', hover: '#25936B' } : kk === k ? { bg: '#8A2F3A', fg: '#FFFFFF', hover: '#A33A47' } : { bg: pal.fillDark, fg: pal.dim, hover: pal.fillDark }); });
           why.set((ok ? 'Benar! ' : 'Belum tepat. ') + q.why); why.color(ok ? pal.good : pal.warn);
           RR.audio.play(ok ? 'ok' : 'warn'); RR.tel.log('quiz', { q: i, pick: k, ok }); next.setEnabled(true);
         } }));
@@ -251,8 +269,8 @@
     const X = m.x0 + 34, Y = m.bodyY;
     m.add(U.text({ x: X, y: Y, text: `${ch.title} · ${ch.name}`, size: 28, font: 'head', color: pal.text, layer: 'Modal', z: 102 }));
     // stars
-    const stars = []; for (let k = 0; k < 3; k++) stars.push(m.add(U.icon({ name: 'star', x: X + k * 62, y: Y + 40, size: 54, color: '#2B3A58', layer: 'Modal', z: 102 })));
-    for (let k = 0; k < r.stars; k++) RR.tw.run({ delay: 450 + k * 420, dur: 380, ease: 'outBack', update: (t) => { const sz = 54 + 16 * Math.sin(t * Math.PI); stars[k].s.setWidth(sz); stars[k].s.setHeight(sz); stars[k].color(pal.warn); }, done: () => RR.audio.play('star', k) });
+    const stars = []; for (let k = 0; k < 3; k++) stars.push(m.add(U.icon({ name: 'star', x: X + k * 62, y: Y + 40, size: 54, color: '#1E3550', layer: 'Modal', z: 102 })));
+    for (let k = 0; k < r.stars; k++) RR.tw.run({ delay: 450 + k * 420, dur: 380, ease: 'outBack', update: (t) => { const sz = 54 + 16 * Math.sin(t * Math.PI); stars[k].resize(sz); stars[k].color(pal.warn); }, done: () => RR.audio.play('star', k) });
     const sc = m.add(U.text({ x: X + 200, y: Y + 42, text: '0', size: 56, font: 'disp', color: pal.accent, layer: 'Modal', z: 102 }));
     m.add(U.text({ x: X + 202, y: Y + 108, text: 'SKOR', size: 13, font: 'monoB', color: pal.dim, layer: 'Modal', z: 102 }));
     const cnt = { v: 0 }; RR.tw.run({ dur: 1100, delay: 200, ease: 'outCubic', update: (t) => sc.set(String(Math.round(r.total * t))) });
@@ -263,14 +281,14 @@
     const line = (lab, val, col) => { m.add(U.text({ x: X + 28, y: by, text: lab, size: 14, font: 'body', color: pal.muted, layer: 'Modal', z: 102 })); m.add(U.text({ x: X + 400, y: by, text: val, size: 14, font: 'monoB', color: col, anchor: 'r', layer: 'Modal', z: 102 })); by += 22; };
     by += 4; line(`Kuis (${st.quizCorrect}/${st.quizTotal} benar)`, '+' + r.quiz, pal.good); if (ch.budget > 0) line('Efisiensi anggaran', '+' + r.eff, pal.good);
     line(`Kesalahan ×${st.errors} · petunjuk ×${st.hints}`, '−' + r.pen, r.pen ? pal.bad : pal.dim);
-    m.add(U.chip({ x: X, y: by + 8, text: `Waktu ${Math.floor(r.time / 60)}m ${r.time % 60}d`, color: '#1B2944', fg: pal.muted, h: 24, size: 13, icon: 'clock', layer: 'Modal', z: 102 }));
-    m.add(U.chip({ x: X + 150, y: by + 8, text: r.stars === 3 ? 'Sempurna!' : r.stars === 2 ? 'Bonus lengkap' : 'Kontrak lulus', color: r.stars === 3 ? '#14532D' : '#1B2944', fg: r.stars === 3 ? pal.good : pal.muted, h: 24, size: 13, layer: 'Modal', z: 102 }));
+    m.add(U.chip({ x: X, y: by + 8, text: `Waktu ${Math.floor(r.time / 60)}m ${r.time % 60}d`, color: pal.fillDark, fg: pal.muted, h: 24, size: 13, icon: 'clock', layer: 'Modal', z: 102 }));
+    m.add(U.chip({ x: X + 150, y: by + 8, text: r.stars === 3 ? 'Sempurna!' : r.stars === 2 ? 'Bonus lengkap' : 'Kontrak lulus', color: r.stars === 3 ? pal.fillGood : pal.fillDark, fg: r.stars === 3 ? pal.good : pal.muted, h: 24, size: 13, layer: 'Modal', z: 102 }));
     // learning notes (right)
     const RX = m.x0 + 500;
-    m.add(U.rect({ kind: 'solid', x: RX - 24, y: Y + 4, w: 1, h: m.mh - 140, color: '#7FA6E8', opacity: 40, layer: 'Modal', z: 102 }));
+    m.add(U.rect({ kind: 'solid', x: RX - 24, y: Y + 4, w: 1, h: m.mh - 140, color: pal.accent, opacity: 40, layer: 'Modal', z: 102 }));
     m.add(U.text({ x: RX, y: Y, text: 'Catatan belajar', size: 20, font: 'head', color: pal.text, layer: 'Modal', z: 102 }));
     let ny = Y + 34;
-    ch.notes.forEach((n) => { const p = m.add(U.panel({ x: RX, y: ny, w: 446, h: 100, flat: true, shadow: false, block: false, layer: 'Modal', z: 102 })); m.add(U.text({ x: RX + 14, y: ny + 8, text: n.t, size: 16, font: 'head', color: ch.color, layer: 'Modal', z: 103 })); const t = m.add(U.text({ x: RX + 14, y: ny + 30, text: n.b, size: 13, font: 'body', color: pal.muted, w: 418, layer: 'Modal', z: 103 })); p.resize(446, Math.max(60, t.h + 42)); ny += Math.max(60, t.h + 42) + 10; });
+    ch.notes.forEach((n) => { const p = m.add(U.panel({ x: RX, y: ny, w: 446, h: 100, flat: true, block: false, layer: 'Modal', z: 102 })); m.add(U.text({ x: RX + 14, y: ny + 8, text: n.t, size: 16, font: 'head', color: ch.color, layer: 'Modal', z: 103 })); const t = m.add(U.text({ x: RX + 14, y: ny + 30, text: n.b, size: 13, font: 'body', color: pal.muted, w: 418, layer: 'Modal', z: 103 })); p.resize(446, Math.max(60, t.h + 42)); ny += Math.max(60, t.h + 42) + 10; });
     // actions
     const by2 = m.y0 + m.mh - 66; const hasNext = ch.id < D.chapters.length;
     m.add(U.button({ x: m.x0 + 30, y: by2, w: 170, h: 46, label: 'Ulangi', icon: 'rotate', kind: 'secondary', size: 19, layer: 'Modal', z: 102, onClick: () => RR.go('Game') }));
@@ -362,7 +380,7 @@
       const lk = st.net.links.find((l) => l.id === target.data.linkId); if (!lk) return;
       const A = st.net.devs.get(lk.a), Bd = st.net.devs.get(lk.b);
       T('Kabel UTP', 26, 'head', pal.text); T(`${A.name}  ↔  ${Bd.name}`, 15, 'bodyB', pal.accent);
-      y += 4; body.add(U.chip({ x, y, text: lk.cable === 'straight' ? 'STRAIGHT-THROUGH' : 'CROSSOVER', color: lk.ok ? '#14532D' : '#4A1F26', fg: lk.ok ? pal.good : pal.bad, h: 24, size: 12, font: 'monoB' })); y += 34;
+      y += 4; body.add(U.chip({ x, y, text: lk.cable === 'straight' ? 'STRAIGHT-THROUGH' : 'CROSSOVER', color: lk.ok ? pal.fillGood : pal.fillBad, fg: lk.ok ? pal.good : pal.bad, h: 24, size: 12, font: 'monoB' })); y += 34;
       T(lk.ok ? 'Jenis kabel sudah tepat: link aktif.' : `Jenis kabel salah! ${A.name} (${D.devInfo[A.kind].name}) ↔ ${Bd.name} (${D.devInfo[Bd.kind].name}) seharusnya memakai ${lk.need === 'straight' ? 'STRAIGHT-THROUGH' : 'CROSSOVER'}. Link tidak aktif.`, 13, 'body', lk.ok ? pal.muted : pal.warn);
       y += 6; body.add(U.button({ x, y, w: I.w - 36, h: 36, label: 'Hapus kabel', icon: 'trash', kind: 'danger', size: 15, layer: 'HUD', onClick: () => B.removeEntity(st, target) }));
     }
@@ -395,7 +413,7 @@
       const res = st.net.link(a.id, b.id, type); if (!res.ok) return;
       const cb = W.addCable(a, b, { data: { linkId: res.link.id } }); st.links.set(res.link.id, cb);
       st.steps++; RR.tel.log('cable', { a: a.name, b: b.name, type, correct: res.link.ok });
-      if (res.link.ok) { RR.audio.play('connect'); G.log(st, `Kabel ${a.name}↔${b.name}: ${type} ✓`, 'ok'); W.sendChain([a, b], { color: '#B5FBE3', speed: 420 }); }
+      if (res.link.ok) { RR.audio.play('connect'); G.log(st, `Kabel ${a.name}↔${b.name}: ${type} ✓`, 'ok'); W.sendChain([a, b], { color: '#B8FFE8', speed: 420 }); }
       else { RR.audio.play('error'); G.addError(st, 'cable_type'); G.log(st, `Kabel ${a.name}↔${b.name} SALAH jenis!`, 'bad'); U.toast('Jenis kabel salah — link tidak aktif. Periksa tabel aturan kabel.', 'bad'); }
       B.recompute(st);
     });
@@ -409,7 +427,7 @@
     const opts = [{ id: 'straight', t: 'Straight-through', d: 'Urutan pin sama di kedua ujung (T568B–T568B). Untuk perangkat BERBEDA jenis.' }, { id: 'cross', t: 'Crossover', d: 'Pin kirim/terima disilang (T568A–T568B). Untuk perangkat SEJENIS.' }];
     opts.forEach((o, i) => {
       const bx = X + i * 326;
-      m.add(U.panel({ x: bx, y: Y + 76, w: 308, h: 150, flat: true, shadow: false, block: false, layer: 'Modal', z: 102 }));
+      m.add(U.panel({ x: bx, y: Y + 76, w: 308, h: 150, flat: true, block: false, layer: 'Modal', z: 102 }));
       m.add(U.text({ x: bx + 16, y: Y + 88, text: o.t, size: 22, font: 'head', color: pal.accent, layer: 'Modal', z: 103 }));
       m.add(U.text({ x: bx + 16, y: Y + 120, text: o.d, size: 13, font: 'body', color: pal.muted, w: 276, layer: 'Modal', z: 103 }));
       m.add(U.button({ x: bx + 16, y: Y + 176, w: 276, h: 40, label: 'Pakai ' + o.t, icon: 'plug', kind: 'primary', size: 16, layer: 'Modal', z: 103, onClick: () => { m.close(); onPick(o.id); } }));
@@ -457,7 +475,7 @@
     // placement preview
     if (st.tool.startsWith('place:')) {
       const cell = pk.cell; const free = cell && !W.deviceAt(cell.c, cell.r);
-      W.showCell(over ? null : cell, free ? '#34D399' : '#F87171');
+      W.showCell(over ? null : cell, free ? pal.good : pal.bad);
       if (!over && RR.in.pressed && cell) B.place(st, st.tool.slice(6), cell);
     } else if (st.tool === 'select') {
       W.showCell(null);
@@ -477,6 +495,6 @@
     }
     // ambient traffic along working paths
     st.tAcc = (st.tAcc || 0) + dt;
-    if (st.tAcc > 0.8 && st.traffic && st.traffic.length) { st.tAcc = 0; const path = st.traffic[Math.floor(Math.random() * st.traffic.length)]; W.sendChain(path, { color: '#BFEFFF', speed: 300 }); }
+    if (st.tAcc > 0.8 && st.traffic && st.traffic.length) { st.tAcc = 0; const path = st.traffic[Math.floor(Math.random() * st.traffic.length)]; W.sendChain(path, { color: '#C9F7FF', speed: 300 }); }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

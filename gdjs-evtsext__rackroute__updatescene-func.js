@@ -9,7 +9,7 @@ gdjs.evtsExt__RackRoute__UpdateScene = {};
 gdjs.evtsExt__RackRoute__UpdateScene.idToCallbackMap = new Map();
 
 
-gdjs.evtsExt__RackRoute__UpdateScene.userFunc0x999840 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__RackRoute__UpdateScene.userFunc0x7c4180 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 RR.sceneUpdate(runtimeScene);
 };
@@ -18,7 +18,7 @@ gdjs.evtsExt__RackRoute__UpdateScene.eventsList0 = function(runtimeScene, events
 {
 
 
-gdjs.evtsExt__RackRoute__UpdateScene.userFunc0x999840(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__RackRoute__UpdateScene.userFunc0x7c4180(runtimeScene, eventsFunctionContext);
 
 }
 
