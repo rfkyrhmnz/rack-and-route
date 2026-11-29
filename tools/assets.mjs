@@ -53,6 +53,11 @@ add("ui", "ui_gradh", 192, 8, "gradH");
 add("ui", "ui_gradvd", 8, 192, "gradVd");
 add("ui", "ui_scan", 256, 12, "scan");
 add("ui", "ui_logo", 192, 192, "logo");
+// share/PWA icons (assets/share is NOT wiped: it also holds og-image.jpg, cropped from docs/screenshots/01-menu.png)
+add("share", "icon-512", 512, 512, "appIcon");
+add("share", "icon-192", 192, 192, "appIcon");
+add("share", "apple-touch-icon", 180, 180, "appIcon");
+add("share", "favicon-64", 64, 64, "appIcon");
 // icons (names must match ICONS in draw_helpers.js)
 const ICON_NAMES = [
   "router", "switch", "hub", "pc", "server", "isp", "plug", "trash", "cursor", "play", "check", "cross", "warn", "info", "help", "coin",
@@ -83,6 +88,7 @@ add("tex", "tex_pc_base", 256, 128, "pcBase");
 
 // ---- run ------------------------------------------------------------------------------------
 for (const d of ["ui", "icons", "tex", "fonts"]) { rmSync(join(ASSETS, d), { recursive: true, force: true }); mkdirSync(join(ASSETS, d), { recursive: true }); }
+mkdirSync(join(ASSETS, "share"), { recursive: true });
 
 for (const [pkg, dir, file] of FONTS) {
   const src = join(FONTS_SRC, pkg, dir, file + ".ttf");

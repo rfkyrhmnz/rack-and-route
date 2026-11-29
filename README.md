@@ -1,6 +1,10 @@
 # Rack & Route — Arsitek Data Center
 
 Game simulasi **3D** untuk belajar **Jaringan Komputer**, dibuat dengan **GDevelop** (proyek `game.json` + ekspor HTML5).
+
+### ▶ Mainkan online: **https://rfkyrhmnz.github.io/rack-and-route/**
+
+Gratis, tanpa instalasi, tanpa akun — cukup buka tautan di browser (Chrome/Edge/Firefox/Safari terbaru). Lihat [Akses & berbagi](#akses--berbagi) untuk perangkat yang didukung.
 Pemain menjadi teknisi/arsitek jaringan yang menyelesaikan kontrak klien dalam 4 bab:
 
 | Bab | Klien | Topik | Level Bloom (revisi) | Mekanik inti |
@@ -41,6 +45,14 @@ Lalu buka `http://localhost:8080`. Game dirender 1920×1080 (layar ≥ 1700 px) 
 Tombol kamera juga tersedia di layar (kiri-atas area 3D) untuk pengguna trackpad/layar sentuh.
 
 Pintasan developer: `http://localhost:8080/?chapter=3` langsung membuka bab 3 (melewati kunci progres).
+
+## Akses & berbagi
+
+- **Tautan publik:** repo ini publik dan game dilayani GitHub Pages dari branch `gh-pages` (folder akar). Bagikan tautan di atas; pratinjau gambar + judul muncul otomatis saat dibagikan di WhatsApp/Telegram/X (meta Open Graph).
+- **Perangkat:** paling nyaman di laptop/PC (mouse + keyboard) atau tablet lanskap. Di **HP** game bisa dimainkan lewat sentuhan (ketuk = klik; kamera lewat tombol di layar) tetapi teks kecil; posisi potret otomatis meminta layar diputar ke lanskap.
+- **Persyaratan:** browser dengan **WebGL** dan JavaScript. Bila WebGL tidak tersedia, halaman menampilkan pesan penjelas (bukan layar hitam).
+- **Instal seperti aplikasi:** manifest + ikon tersedia, jadi menu browser *Tambahkan ke layar utama / Install* berfungsi. Belum ada mode offline (service worker).
+- **Hosting sendiri:** unggah isi folder `build/` ke server statis mana pun (sekolah, Netlify, itch.io sebagai HTML5). Bila URL-nya berbeda, bangun ulang dengan `RR_SITE_URL=https://alamat-anda/ node tools/build.mjs` agar gambar pratinjau (`og:image`) menunjuk ke alamat yang benar.
 
 ## Membuka di editor GDevelop
 
@@ -88,7 +100,7 @@ sedangkan logika ditulis sebagai JavaScript yang dimuat lewat *extension source 
 rack-and-route/
 ├─ game.json            ← proyek GDevelop (dibuka di editor)
 ├─ build/               ← hasil ekspor HTML5 (siap main lewat play.sh)
-├─ assets/              ← gambar UI/ikon/tekstur 3D + font (dibuat prosedural, lisensi font di assets/fonts)
+├─ assets/              ← gambar UI/ikon/tekstur 3D + font (dibuat prosedural, lisensi font di assets/fonts); share/ = ikon aplikasi & gambar pratinjau
 ├─ lib/                 ← kode game (JS resources)
 │  ├─ rr_core.js        namespace, tween, penyimpanan, telemetri belajar, audio WebAudio, input, pengiriman scene
 │  ├─ rr_ui.js          toolkit UI di atas objek GDevelop (panel, tombol, stepper, toggle, modal, toast, tooltip)

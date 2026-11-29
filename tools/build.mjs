@@ -3,7 +3,7 @@
 //   node build.mjs --no-export
 import "./lib/debug.mjs";
 import { gd, exportProject, loadProject } from "gdcore-tools";
-import { mkdirSync, writeFileSync, readdirSync, existsSync, rmSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readdirSync, existsSync, rmSync, readFileSync, copyFileSync } from "node:fs";
 import { dirname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -242,11 +242,91 @@ se.delete();
 project.delete();
 console.log("wrote", PROJECT_FILE);
 
+
+// ----------------------------------------------------------------------------------------------
+// web polish: GDevelop's exported index.html has no <title>, no share metadata and an empty icon list.
+// Patched after export so every rebuild keeps it. Public URL is only used for absolute og:image/og:url
+// (override with RR_SITE_URL when hosting elsewhere).
+// ----------------------------------------------------------------------------------------------
+const SITE_URL = (process.env.RR_SITE_URL || "https://rfkyrhmnz.github.io/rack-and-route/").replace(/\/?$/, "/");
+const TITLE = "Rack & Route — Game 3D Belajar Jaringan Komputer";
+const DESC = "Simulasi 3D untuk belajar jaringan komputer: topologi, subnetting VLSM, VLAN & ACL, dan troubleshooting. Gratis, langsung main di browser.";
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+function polishWeb(dir) {
+  const SH = join(ROOT, "assets", "share");
+  for (const f of readdirSync(SH)) copyFileSync(join(SH, f), join(dir, f));
+
+  const mp = join(dir, "manifest.webmanifest");
+  const m = JSON.parse(readFileSync(mp, "utf8"));
+  Object.assign(m, { lang: "id", theme_color: "#05101C", background_color: "#05101C", scope: "./" });
+  m.icons = [
+    { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+    { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
+  ];
+  writeFileSync(mp, JSON.stringify(m, null, 2) + "\n");
+
+  const ip = join(dir, "index.html");
+  let h = readFileSync(ip, "utf8");
+  const must = (needle) => { if (!h.includes(needle)) throw new Error("index.html template changed, cannot patch: " + needle); };
+  const swap = (needle, rep) => { must(needle); h = h.replace(needle, rep); };
+
+  swap("<html>", '<html lang="id">');
+  swap('<meta charset="UTF-8"/>', `<meta charset="UTF-8"/>
+    <title>${esc(TITLE)}</title>
+    <meta name="description" content="${esc(DESC)}">
+    <link rel="canonical" href="${SITE_URL}">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rack &amp; Route">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="${esc(TITLE)}">
+    <meta property="og:description" content="${esc(DESC)}">
+    <meta property="og:url" content="${SITE_URL}">
+    <meta property="og:image" content="${SITE_URL}og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tampilan menu Rack &amp; Route: ruang data center 3D bergaya neon">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${esc(TITLE)}">
+    <meta name="twitter:description" content="${esc(DESC)}">
+    <meta name="twitter:image" content="${SITE_URL}og-image.jpg">`);
+  swap('<meta name="theme-color" content="#000000" />', '<meta name="theme-color" content="#05101C" />');
+  swap("maximum-scale=1.0, user-scalable=no", "maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
+  swap("</style>", `
+        .rr-msg { display: none; position: fixed; inset: 0; z-index: 99999; background: #05101C; color: #E8F3FF;
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+            align-items: center; justify-content: center; flex-direction: column; padding: 24px; box-sizing: border-box; }
+        .rr-msg h1 { margin: 16px 0 8px; font-size: 20px; letter-spacing: .04em; color: #19E3FF; }
+        .rr-msg p { margin: 0; max-width: 34em; color: #9FB4CC; }
+        .rr-msg svg { width: 72px; height: 72px; stroke: #19E3FF; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        #rr-rotate svg { animation: rr-spin 2.4s ease-in-out infinite; }
+        @keyframes rr-spin { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+        @media (orientation: portrait) and (max-width: 820px) { #rr-rotate { display: flex; } }
+        body.rr-nogl #rr-nogl { display: flex; }
+  </style>`);
+  swap("<body>", `<body>
+    <div id="rr-rotate" class="rr-msg" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h1>Putar perangkat ke mode lanskap</h1>
+        <p>Rack &amp; Route dirancang untuk layar lebar. Putar HP atau tablet Anda, atau buka di laptop/PC untuk pengalaman terbaik.</p>
+    </div>
+    <div id="rr-nogl" class="rr-msg" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <h1>Browser ini belum mendukung WebGL</h1>
+        <p>Game 3D ini membutuhkan WebGL. Coba perbarui browser (Chrome, Edge, Firefox, atau Safari terbaru), aktifkan akselerasi perangkat keras, atau buka di perangkat lain.</p>
+    </div>
+    <noscript><div class="rr-msg" style="display:flex"><h1>JavaScript dimatikan</h1><p>Rack &amp; Route membutuhkan JavaScript. Aktifkan JavaScript lalu muat ulang halaman.</p></div></noscript>
+    <script>try { var c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) document.body.classList.add("rr-nogl"); } catch (e) { document.body.classList.add("rr-nogl"); }</script>`);
+  writeFileSync(ip, h);
+}
+
 if (!NO_EXPORT) {
   const reloaded = await loadProject(PROJECT_FILE);
   rmSync(BUILD, { recursive: true, force: true });
   mkdirSync(BUILD, { recursive: true });
   exportProject(reloaded, BUILD);
+  polishWeb(BUILD);
   if (IS_VARIANT) rmSync(PROJECT_FILE, { force: true });
   console.log("exported ->", BUILD);
 }

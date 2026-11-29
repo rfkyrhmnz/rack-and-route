@@ -89,6 +89,13 @@ D.logo = (ctx, w, h) => { // mark: chamfered tile + rack bars + route arrow
   ctx.beginPath(); ctx.moveTo(40 * u, 42 * u); ctx.lineTo(49 * u, 42 * u); ctx.lineTo(45 * u, 38 * u); ctx.moveTo(49 * u, 42 * u); ctx.lineTo(45 * u, 46 * u); ctx.stroke();
 };
 
+/** App icon / favicon: dark tile with a soft neon glow and the logo mark centred (safe zone for maskable icons). */
+D.appIcon = (ctx, w, h) => {
+  ctx.fillStyle = '#05101C'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = rg(ctx, w / 2, h / 2, 0, w * 0.62, [[0, 'rgba(25,227,255,0.30)'], [0.55, 'rgba(124,92,255,0.12)'], [1, 'rgba(5,16,28,0)']]); ctx.fillRect(0, 0, w, h);
+  const s = w * 0.6, o = (w - s) / 2; ctx.save(); ctx.translate(o, o); D.logo(ctx, s, s); ctx.restore();
+};
+
 /** Draw a generator at 1.5x and downscale into the target canvas (used for the 1x texture variants). */
 async function __draw(fn, ctx, w, h, args) {
   if (!args || !args.__down) return D[fn](ctx, w, h, args);
